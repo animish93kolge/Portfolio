@@ -277,3 +277,5 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--red); outline-o
 
 /* masthead portrait shown in full (no crop) */
 .plate-portrait.photo { aspect-ratio: auto; height: auto; width: clamp(140px, 20vw, 210px); object-fit: initial; }
+.entry-result { max-width: 150px; }
+.entry-metric-label { line-height: 1.35; }

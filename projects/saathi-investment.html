@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mutual Fund Investment Journey · Animish Kolge</title>
-<meta name="description" content="Designing Saathi's first mutual fund investment journey for tier 2/3 India — bilingual Hindi and English, self-serve and agent-assisted, built for first-time investors. PayNearby x Aditya Birla Mutual Fund.">
+<title>Saathi Mutual Fund, Making Mutual Funds Simple for First-Time Investors · Animish Kolge</title>
+<meta name="description" content="How I made mutual funds simple for first-time investors in small-town India, inside Saathi by PayNearby with Aditya Birla Sun Life MF: 75% of the first 1,000 users completed KYC and opened their folio.">
 <meta property="og:type" content="article">
-<meta property="og:site_name" content="Animish Kolge — Design Lead">
-<meta property="og:title" content="Mutual Fund Investment Journey · Animish Kolge">
-<meta property="og:description" content="Saathi's first mutual fund investment journey for tier 2/3 India — 75% closure rate, ₹1 Cr deployed.">
+<meta property="og:site_name" content="The Design Chronicle, Animish Kolge">
+<meta property="og:title" content="Saathi Mutual Fund · Animish Kolge">
+<meta property="og:description" content="75% of the first 1,000 users completed KYC and opened their investment account (folio).">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700;1,900&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=Archivo:wght@500;600&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
@@ -19,49 +19,380 @@
 <a class="skip" href="#csbody">Skip to content</a>
 
 <nav class="nav">
-  <div class="nav-inner">
-    <a href="../index.html" class="brand">Animish&nbsp;Kolge <span class="num">Design Manager</span></a>
-    <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false"><span></span></button>
-    <div class="nav-links" id="navLinks">
-      <a href="../index.html#edition">Work</a>
-      <a href="../index.html#ai">AI</a>
-      <a href="../index.html#leadership">How I lead</a>
-      <a href="../index.html#desk">Contact</a>
-      <a href="../assets/Animish_Kolge_Resume.pdf" target="_blank" rel="noopener" class="nav-cta">Résumé</a>
-    </div>
-  </div>
+ <div class="nav-inner">
+ <a href="../index.html" class="brand">Animish&nbsp;Kolge <span class="num">Design Manager</span></a>
+ <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false"><span></span></button>
+ <div class="nav-links" id="navLinks">
+ <a href="../index.html#edition">Work</a>
+ <a href="../index.html#ai">AI</a>
+ <a href="../index.html#leadership">How I lead</a>
+ <a href="../index.html#desk">Contact</a>
+ <a href="../assets/Animish_Kolge_Resume.pdf" target="_blank" rel="noopener" class="nav-cta">Résumé</a>
+ </div>
+ </div>
 </nav>
 
+<!--
+ OPEN ITEMS (from the brief; fill only with real figures, never invent):
+ - Team size, timeline, and the business goal in Animish's own words (hero board + section 01)
+ - Confirm the real alternatives for each decision, then remove the "To confirm" tags
+ - Section 05: one real disagreement resolved, how the work was split, critique rituals, coaching
+ - Research inputs that shaped the design (interviews, retailer feedback, support tickets)
+ - Screen fixes before adding visuals: exit load (₹10, not ₹120.23), SIP calculator maths,
+ the "direct funds" claim, the ₹20,129.12 number format, the MF Basics heading and copy
+-->
+
 <header class="cs-hero">
-  <div class="wrap">
-    <a href="../index.html#edition" class="cs-back"><span class="arr">←</span> Back to the edition</a>
-    <div class="cs-round"><span>No. 03</span><span class="flag fast">Fintech · Financial Inclusion</span><span>PayNearby · Saathi</span></div>
-    <h1 class="cs-title">Mutual Fund Investment Journey</h1>
-    <p class="cs-lede">I led design for <b>Saathi's first mutual fund investment journey</b> — bringing wealth-building to tier 2/3 India in Hindi and English, with no bank branch and no English fluency required.</p>
-    </div>
+ <div class="wrap">
+ <a href="../index.html#edition" class="cs-back"><span class="arr">←</span> Back to the edition</a>
+ <div class="cs-round"><span>Featured Story</span><span class="flag fast">Fintech · Investing · Phase 1</span><span class="flag">Saathi by PayNearby × ABSL MF</span></div>
+ <h1 class="cs-title t-wide sv-title">Making mutual funds simple<br class="t-br"> for first-time investors</h1>
+ <p class="cs-lede">Making mutual funds simple enough for first-time investors in small-town India: <b>75% of the first 1,000 users</b> completed KYC and opened their investment account (folio).</p>
+ <div class="cs-board">
+ <div class="cs-board-cell"><div class="k">Role</div><div class="v cyan" style="font-size:1.05rem">Design Manager<small>PayNearby · owned design strategy and execution</small></div></div>
+ <div class="cs-board-cell"><div class="k">Partners</div><div class="v" style="font-size:1.05rem">ABSL · CAMS<small>AMC and KYC · with Product, Engineering, Compliance</small></div></div>
+ <div class="cs-board-cell"><div class="k">Scope</div><div class="v" style="font-size:1.05rem">40+ screens<small>Discover → KYC → folio → invest → track → withdraw</small></div></div>
+ <div class="cs-board-cell"><div class="k">Phase 1</div><div class="v" style="font-size:1.05rem">North India<small>English and Hindi · Android</small></div></div>
+ </div>
+</div>
+ </div>
 </header>
 
+ <aside class="tldr wrap" aria-label="Executive summary">
+ <div class="tldr-top"><span class="tldr-tag">Quick tea</span><span class="tldr-sub">The executive summary in 60 seconds</span><a class="tldr-more" href="#csbody">Read the full story ↓</a></div>
+ <div class="tldr-grid">
+ <div class="tldr-cell"><span class="tldr-k"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6"/><path d="M12 17v.2"/></svg>The question</span><p>How do you get someone in tier 2 or tier 3 India, who has never invested, to start a mutual fund with confidence?</p></div>
+ <div class="tldr-cell"><span class="tldr-k"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg>My reframe</span><p>Not a UI problem: a <strong>trust problem inside a regulated process</strong>. Every decision should build understanding, build trust, or reduce effort.</p></div>
+ <div class="tldr-cell"><span class="tldr-k"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg>What I drove</span><ol><li>A trust-first landing page</li><li>Forms built for assisted filling, with pre-fill</li><li>PAN-first sequencing with guided recovery</li><li>A plain-language system</li><li>Risk next to return, calculators in rupees</li><li>Continuity through third-party KYC</li><li>Withdrawal as clear as investment</li><li>Content accuracy as a release gate</li></ol></div>
+ <div class="tldr-cell out"><span class="tldr-k"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>Result</span><p>75% of the first 1,000 users completed KYC and opened their folio</p></div>
+ </div>
+ </aside>
+
 <main class="wrap">
-  <div class="cs-soon">
-    <span class="cs-soon-badge">Coming soon</span>
-    <h2 class="cs-soon-title">This case study is on its way.</h2>
-    <p class="cs-soon-text">I'm writing up the full story — the research, the process and the outcomes. Check back shortly, or reach out and I'll happily walk you through it.</p>
-    <div class="cs-soon-actions">
-      <a href="../index.html#edition" class="btn btn-primary">← Back to the edition</a>
-      <a href="mailto:animish.kolge@gmail.com" class="btn btn-ghost">Email me</a>
-    </div>
-  </div>
+ <div class="cs-body" id="csbody">
+
+ <section class="cs-block">
+ <h2><span class="n">01</span>Context</h2>
+ <p><strong>Saathi</strong> is PayNearby's consumer app for tier 2 and tier 3 India. PayNearby partnered with <strong>Aditya Birla Sun Life Mutual Fund</strong> to launch mutual fund investing inside Saathi, for users who had never invested before. Their savings usually sit in a <mark class="hl">bank account, in gold, or in cash at home</mark>.</p>
+ <h3 class="cs-sub">The constraints I worked within</h3>
+ <div class="n-cards five sv-cons">
+ <div class="n-card"><span class="n-num">01</span><h4>Regulation</h4><p>SEBI and KYC rules.</p></div>
+ <div class="n-card"><span class="n-num">02</span><h4>Third-party KYC</h4><p>KYC is run by CAMS, not by us.</p></div>
+ <div class="n-card"><span class="n-num">03</span><h4>AMC-owned folio</h4><p>Folio creation sits with the AMC.</p></div>
+ <div class="n-card"><span class="n-num">04</span><h4>Regular plans</h4><p>Distributed through PayNearby.</p></div>
+ <div class="n-card"><span class="n-num">05</span><h4>Phase 1 scope</h4><p>North India, in English and Hindi.</p></div>
+ </div>
+ <div class="n-callout"><span class="n-callout-lab">A key asset</span><p>PayNearby's neighbourhood <strong>retailers and agents</strong>. Many users would onboard with their help.</p></div>
+ </section>
+
+ <section class="cs-block">
+ <h2><span class="n">02</span>Framing the problem: three walls</h2>
+ <p>Before designing anything, I <strong>listened to users and PayNearby retailers</strong>. Three things came up again and again.</p>
+ <div class="sv-walls three">
+ <div class="sv-wall"><span class="sv-wall-n">Wall 1</span><h4>Comprehension</h4><q lang="hi-Latn">Hum log itne padhe-likhe nahi hain, ye sab humko samajh nahi aata.</q><span class="sv-tr">We're not that educated; we don't understand all this.</span><p><b>Response:</b> plain language, familiar comparisons (RD, FD, harvest), and jargon pushed to secondary text.</p></div>
+ <div class="sv-wall"><span class="sv-wall-n">Wall 2</span><h4>Trust</h4><q lang="hi-Latn">Mera paisa doobega toh nahi na?</q><span class="sv-tr">My money won't sink, right?</span><p><b>Response:</b> risk next to return, "Withdraw anytime", exit load shown upfront, and honest status messages.</p></div>
+ <div class="sv-wall"><span class="sv-wall-n">Wall 3</span><h4>Effort</h4><q lang="hi-Latn">Woh logon ko itna likhna nahi aata, toh unka form humko bharna padta hai.</q><span class="sv-tr">They can't write much, so we have to fill their forms. — PayNearby retailer</span><p><b>Response:</b> pre-fill, "type once", short steps, and forms an agent can fill alongside the user.</p></div>
+ </div>
+ <div class="t-hmw"><span>The reframe</span><p>Our competition isn't other investment apps. It's the user's <em>savings account, gold and cash at home</em>.</p></div>
+ <p>So we designed for <strong>confidence to start small</strong>, not for choice or returns.</p>
+ </section>
+
+ <section class="cs-block">
+ <h2><span class="n">03</span>Principles I set</h2>
+ <p>I set four principles up front and used them to <strong>settle debates</strong> with Product, Engineering and Compliance.</p>
+ <div class="sv-prins">
+ <div class="sv-prin"><span class="sv-prin-n">P1</span><h4>Trust before transaction</h4><p>Answer "is this safe?" before "what will I earn?"</p></div>
+ <div class="sv-prin"><span class="sv-prin-n">P2</span><h4>Never a dead end</h4><p>Every error or delay state has a next step.</p></div>
+ <div class="sv-prin"><span class="sv-prin-n">P3</span><h4>Type once</h4><p>If we already know it, pre-fill it. The user confirms, not types.</p></div>
+ <div class="sv-prin"><span class="sv-prin-n">P4</span><h4>Numbers must be checkable</h4><p>Every figure, claim and label must be accurate.</p></div>
+ </div>
+ </section>
+
+ <section class="cs-block sv-log">
+ <h2><span class="n">04</span>Decision log</h2>
+ <p>Eight decisions, each tagged to the wall it breaks. Each follows the same shape: <strong>design problem → options → trade-off → my design call → impact</strong>.</p>
+ <nav class="sv-index" aria-label="Decisions in this log">
+ <a href="#d1"><b>D1</b>Landing page</a>
+ <a href="#d2"><b>D2</b>Assisted forms</a>
+ <a href="#d3"><b>D3</b>Step order</a>
+ <a href="#d4"><b>D4</b>Plain language</a>
+ <a href="#d5"><b>D5</b>Fund cards</a>
+ <a href="#d6"><b>D6</b>Third-party KYC</a>
+ <a href="#d7"><b>D7</b>Withdrawal</a>
+ <a href="#d8"><b>D8</b>Content gate</a>
+ </nav>
+ <p class="sv-legend sv-walls-key"><span class="sv-w t">Trust</span><span class="sv-w e">Effort</span><span class="sv-w c">Comprehension</span></p>
+
+ <article class="sv-dec" id="d1">
+ <header class="sv-dec-h"><span class="sv-dec-n">D1</span><h3>What should the landing page lead with?</h3><span class="sv-w t">Trust</span></header>
+ <dl class="sv-dec-g">
+ <div><dt>Design problem</dt><dd>First-time users decide in seconds whether this is "for people like me".</dd></div>
+ <div><dt>Options <em class="sv-tbc">To confirm</em></dt><dd><ol class="sv-opts"><li>Lead with returns and top funds</li><li class="pick">Lead with how easy and safe it is</li></ol></dd></div>
+ <div class="sv-wide"><dt>Trade-off</dt><dd>Returns grab attention but feel risky and salesy. Ease builds confidence but may feel slower.</dd></div>
+ <div class="sv-call"><dt>My design call</dt><dd><strong>Lead with ease and safety.</strong> The hierarchy: 3-step explainer → video (English/Hindi) → curated funds → benefits → calculator → FAQs. It answers "how hard is this?" before "what will I earn?"</dd></div>
+ <div class="sv-imp"><dt>Impact</dt><dd>The first impression is reassurance, not a pitch.</dd></div>
+ </dl>
+ <div class="sv-ev"><span class="sv-ev-k">Evidence · Ease and safety before returns</span><div class="phone-strip phone-strip-single"><div class="iphone android"><div class="iphone-body"><div class="iphone-screen"><img src="../assets/saathi/intro-page.jpg" alt="Saathi, Landing: steps → video → funds → FAQs screen" loading="lazy"></div></div><div class="iphone-cap">Landing: steps → video → funds → FAQs</div></div></div><p class="phone-strip-hint" aria-hidden="true">Scroll the screen for its full height</p></div>
+ </article>
+
+ <article class="sv-dec" id="d2">
+ <header class="sv-dec-h"><span class="sv-dec-n">D2</span><h3>How do you design forms for people who can't fill them?</h3><span class="sv-w e">Effort</span></header>
+ <dl class="sv-dec-g">
+ <div><dt>Design problem</dt><dd>Many users depend on the retailer to fill forms for them.</dd></div>
+ <div><dt>Options <em class="sv-tbc">To confirm</em></dt><dd><ol class="sv-opts"><li>A separate agent app</li><li class="pick">One flow that works alone or with an agent beside the user</li></ol></dd></div>
+ <div class="sv-wide"><dt>Trade-off</dt><dd>A separate tool means two experiences to build and maintain. One flow has to suit both kinds of user.</dd></div>
+ <div class="sv-call"><dt>My design call</dt><dd><strong>One flow.</strong> Verified PAN details sit locked in an <strong>"Approved information"</strong> card, and details already shared are pre-filled (with consent). Fields are large and labelled clearly, and each screen asks for one kind of information.</dd></div>
+ <div class="sv-imp"><dt>Impact</dt><dd>Users and agents mostly <em>confirm</em> instead of <em>type</em>. The store visit becomes check-and-sign (see <a href="#appendix-b">Appendix B</a>).</dd></div>
+ </dl>
+ <div class="sv-ev"><span class="sv-ev-k">Evidence · Confirm, don't type</span><div class="phone-strip"><div class="iphone android"><div class="iphone-body"><div class="iphone-screen"><img src="../assets/saathi/d2-1-pan.jpg" alt="Saathi, Asked once, at the start screen" loading="lazy"></div></div><div class="iphone-cap">Asked once, at the start</div></div><div class="iphone android"><div class="iphone-body"><div class="iphone-screen"><img src="../assets/saathi/d2-2-approved.jpg" alt="Saathi, Verified details, locked screen" loading="lazy"></div></div><div class="iphone-cap">Verified details, locked</div></div><div class="iphone android"><div class="iphone-body"><div class="iphone-screen"><img src="../assets/saathi/d2-3-prefilled.jpg" alt="Saathi, Pre-filled with consent screen" loading="lazy"></div></div><div class="iphone-cap">Pre-filled with consent</div></div><div class="iphone android"><div class="iphone-body"><div class="iphone-screen"><img src="../assets/saathi/d2-4-bank.jpg" alt="Saathi, One tap, instant check screen" loading="lazy"></div></div><div class="iphone-cap">One tap, instant check</div></div><div class="iphone android"><div class="iphone-body"><div class="iphone-screen"><img src="../assets/saathi/d2-5-preview.jpg" alt="Saathi, Review, then sign screen" loading="lazy"></div></div><div class="iphone-cap">Review, then sign</div></div></div><p class="phone-strip-hint" aria-hidden="true">Swipe sideways for more · scroll a screen for its full height · red outlines mark what to notice</p></div>
+ </article>
+
+ <article class="sv-dec" id="d3">
+ <header class="sv-dec-h"><span class="sv-dec-n">D3</span><h3>In what order should the regulated steps come?</h3><span class="sv-w e">Effort</span></header>
+ <dl class="sv-dec-g">
+ <div><dt>Design problem</dt><dd>30+ mandatory fields, and none can be removed.</dd></div>
+ <div><dt>Options <em class="sv-tbc">To confirm</em></dt><dd><ol class="sv-opts"><li>One long form</li><li class="pick">Progressive steps, with a short first step that fails fast</li></ol></dd></div>
+ <div class="sv-wide"><dt>Trade-off</dt><dd>One form is simpler to build but overwhelming. Progressive steps take more design work but keep each screen light.</dd></div>
+ <div class="sv-call"><dt>My design call</dt><dd><strong>PAN, name and DOB come first</strong>, so the most common blocker (PAN not linked to Aadhaar) is caught in the first minute. That screen becomes a guided fix ("Link your PAN with Aadhaar, about 5 minutes" + <strong>How to link</strong>) instead of a "Retry" button.</dd></div>
+ <div class="sv-imp"><dt>Impact</dt><dd>No one fills 20 fields and then hits a wall.</dd></div>
+ </dl>
+ <div class="sv-ev sv-ev-steps"><span class="sv-ev-k">Evidence · Fail fast, recover fast</span><ol class="sv-stepbar"><li><b>1</b>Verify PAN</li><li><b>2</b>Your details</li><li><b>3</b>Prepare</li><li><b>4</b>CAMS eKYC</li><li><b>5</b>Account ready</li></ol><div class="phone-strip"><div class="sv-ph"><span class="sv-ph-step">Step 1 of 5 · Verify PAN</span><div class="iphone android"><div class="iphone-body"><div class="iphone-screen"><img src="../assets/saathi/d3-01.jpg" alt="Saathi, PAN, name and DOB first screen" loading="lazy"></div></div><div class="iphone-cap">PAN, name and DOB first</div></div></div><div class="sv-ph"><span class="sv-ph-step">Step 1 of 5 · Verify PAN</span><div class="iphone android"><div class="iphone-body"><div class="iphone-screen"><img src="../assets/saathi/d3-02.jpg" alt="Saathi, Guided fix, not Retry screen" loading="lazy"></div></div><div class="iphone-cap">Guided fix, not Retry</div></div></div><div class="sv-ph"><span class="sv-ph-step">Step 2 of 5 · Your details</span><div class="iphone android"><div class="iphone-body"><div class="iphone-screen"><img src="../assets/saathi/d3-03.jpg" alt="Saathi, Details, bank and nominee screen" loading="lazy"></div></div><div class="iphone-cap">Details, bank and nominee</div></div></div><div class="sv-ph"><span class="sv-ph-step">Step 2 of 5 · Your details</span><div class="iphone android"><div class="iphone-body"><div class="iphone-screen"><img src="../assets/saathi/d3-04.jpg" alt="Saathi, Checking the bank account screen" loading="lazy"></div></div><div class="iphone-cap">Checking the bank account</div></div></div><div class="sv-ph"><span class="sv-ph-step">Step 2 of 5 · Your details</span><div class="iphone android"><div class="iphone-body"><div class="iphone-screen"><img src="../assets/saathi/d3-05.jpg" alt="Saathi, Verified in one tap screen" loading="lazy"></div></div><div class="iphone-cap">Verified in one tap</div></div></div><div class="sv-ph"><span class="sv-ph-step">Step 3 of 5 · Prepare for KYC</span><div class="iphone android"><div class="iphone-body"><div class="iphone-screen"><img src="../assets/saathi/d3-06.jpg" alt="Saathi, Aadhaar KYC or Video KYC screen" loading="lazy"></div></div><div class="iphone-cap">Aadhaar KYC or Video KYC</div></div></div><div class="sv-ph"><span class="sv-ph-step">Step 3 of 5 · Prepare for KYC</span><div class="iphone android"><div class="iphone-body"><div class="iphone-screen"><img src="../assets/saathi/d3-07.jpg" alt="Saathi, Know what's needed before starting screen" loading="lazy"></div></div><div class="iphone-cap">Know what's needed before starting</div></div></div><div class="sv-partner"><span class="sv-partner-tag">Partner flow (CAMS)</span><div class="sv-partner-row"><div class="sv-ph"><span class="sv-ph-step">Step 4 of 5 · CAMS eKYC</span><div class="iphone android"><div class="iphone-body"><div class="iphone-screen"><img src="../assets/saathi/d3-08.jpg" alt="Saathi, Aadhaar OTP screen" loading="lazy"></div></div><div class="iphone-cap">Aadhaar OTP</div></div></div><div class="sv-ph"><span class="sv-ph-step">Step 4 of 5 · CAMS eKYC</span><div class="iphone android"><div class="iphone-body"><div class="iphone-screen"><img src="../assets/saathi/d3-09.jpg" alt="Saathi, PAN card screen" loading="lazy"></div></div><div class="iphone-cap">PAN card</div></div></div><div class="sv-ph"><span class="sv-ph-step">Step 4 of 5 · CAMS eKYC</span><div class="iphone android"><div class="iphone-body"><div class="iphone-screen"><img src="../assets/saathi/d3-10.jpg" alt="Saathi, Address from Aadhaar screen" loading="lazy"></div></div><div class="iphone-cap">Address from Aadhaar</div></div></div><div class="sv-ph"><span class="sv-ph-step">Step 4 of 5 · CAMS eKYC</span><div class="iphone android"><div class="iphone-body"><div class="iphone-screen"><img src="../assets/saathi/d3-11.jpg" alt="Saathi, Marital status, occupation screen" loading="lazy"></div></div><div class="iphone-cap">Marital status, occupation</div></div></div><div class="sv-ph"><span class="sv-ph-step">Step 4 of 5 · CAMS eKYC</span><div class="iphone android"><div class="iphone-body"><div class="iphone-screen"><img src="../assets/saathi/d3-12.jpg" alt="Saathi, Cheque upload screen" loading="lazy"></div></div><div class="iphone-cap">Cheque upload</div></div></div><div class="sv-ph"><span class="sv-ph-step">Step 4 of 5 · CAMS eKYC</span><div class="iphone android"><div class="iphone-body"><div class="iphone-screen"><img src="../assets/saathi/d3-13.jpg" alt="Saathi, Upload or sign live screen" loading="lazy"></div></div><div class="iphone-cap">Upload or sign live</div></div></div><div class="sv-ph"><span class="sv-ph-step">Step 4 of 5 · CAMS eKYC</span><div class="iphone android"><div class="iphone-body"><div class="iphone-screen"><img src="../assets/saathi/d3-14.jpg" alt="Saathi, Review, then e-sign screen" loading="lazy"></div></div><div class="iphone-cap">Review, then e-sign</div></div></div></div></div><div class="sv-ph"><span class="sv-ph-step">Step 5 of 5 · Account ready</span><div class="iphone android"><div class="iphone-body"><div class="iphone-screen"><img src="../assets/saathi/d3-15.jpg" alt="Saathi, Creating your folio screen" loading="lazy"></div></div><div class="iphone-cap">Creating your folio</div></div></div><div class="sv-ph"><span class="sv-ph-step">Step 5 of 5 · Account ready</span><div class="iphone android"><div class="iphone-body"><div class="iphone-screen"><img src="../assets/saathi/d3-16.jpg" alt="Saathi, Give us some time screen" loading="lazy"></div></div><div class="iphone-cap">Give us some time</div></div></div><div class="sv-ph"><span class="sv-ph-step">Step 5 of 5 · Account ready</span><div class="iphone android"><div class="iphone-body"><div class="iphone-screen"><img src="../assets/saathi/d3-17.jpg" alt="Saathi, Folio number + Start investing screen" loading="lazy"></div></div><div class="iphone-cap">Folio number + Start investing</div></div></div></div><p class="phone-strip-hint" aria-hidden="true">Swipe sideways through all 17 screens · scroll a screen for its full height</p><p class="sv-ev-line">30+ mandatory fields, divided into 5 short steps. The biggest blocker is caught in the first minute, not after 20 fields.</p></div>
+ </article>
+
+ <article class="sv-dec" id="d4">
+ <header class="sv-dec-h"><span class="sv-dec-n">D4</span><h3>How do you explain mutual funds to someone who's never invested?</h3><span class="sv-w c">Comprehension</span></header>
+ <dl class="sv-dec-g">
+ <div><dt>Design problem</dt><dd>NAV, AUM, folio, mandate and exit load mean nothing to this audience.</dd></div>
+ <div><dt>Options <em class="sv-tbc">To confirm</em></dt><dd><ol class="sv-opts"><li>A glossary or tutorial before entry</li><li class="pick">A plain-language system built into the UI</li></ol></dd></div>
+ <div class="sv-wide"><dt>Trade-off</dt><dd>A tutorial is easy to add but feels like homework. A plain-language system needs every screen rewritten.</dd></div>
+ <div class="sv-call"><dt>My design call</dt><dd><strong>A plain-language system.</strong> "SIP is like an RD." "Lumpsum: after a harvest, a bonus or a festival." AUM → Fund size. Execution-only → "I'm investing on my own." An <strong>"MF Basics"</strong> sheet explains fund types with risk levels.</dd></div>
+ <div class="sv-imp"><dt>Impact</dt><dd>Users learn at the moment of doubt, and nobody is blocked by homework (see <a href="#appendix-c">Appendix C</a>).</dd></div>
+ </dl>
+ <div class="sv-ev"><span class="sv-ev-k">Evidence · Words they already know</span><div class="phone-strip"><div class="sv-ph"><div class="iphone android"><div class="iphone-body"><div class="iphone-screen"><img src="../assets/saathi/d4-1.jpg" alt="Saathi, "Fund size", not "AUM" screen" loading="lazy"></div></div><div class="iphone-cap">"Fund size", not "AUM"</div></div></div><div class="sv-ph"><div class="iphone android"><div class="iphone-body"><div class="iphone-screen"><img src="../assets/saathi/d4-2.jpg" alt="Saathi, SIP is like an RD screen" loading="lazy"></div></div><div class="iphone-cap">SIP is like an RD</div></div></div><div class="sv-ph"><div class="iphone android"><div class="iphone-body"><div class="iphone-screen"><img src="../assets/saathi/d4-3.jpg" alt="Saathi, "I'm investing on my own" screen" loading="lazy"></div></div><div class="iphone-cap">"I'm investing on my own"</div></div></div><div class="sv-ph"><div class="iphone android"><div class="iphone-body"><div class="iphone-screen"><img src="../assets/saathi/d4-4.jpg" alt="Saathi, Mandates, explained simply screen" loading="lazy"></div></div><div class="iphone-cap">Mandates, explained simply</div></div></div><div class="sv-ph"><div class="iphone android"><div class="iphone-body"><div class="iphone-screen"><img src="../assets/saathi/d4-5.jpg" alt="Saathi, No jargon, clear timing screen" loading="lazy"></div></div><div class="iphone-cap">No jargon, clear timing</div></div></div></div><p class="phone-strip-hint" aria-hidden="true">Swipe sideways for more · scroll a screen for its full height · red outlines mark what to notice</p><div class="sv-bastrip"><span class="sv-bastrip-k">Before → after</span><div class="sv-ba"><s>AUM</s><span aria-hidden="true">→</span><b>Fund size</b></div><div class="sv-ba"><s>SIP (Systematic Investment Plan)</s><span aria-hidden="true">→</span><b>Like an RD, start with ₹500</b></div><div class="sv-ba"><s>Execution only transaction</s><span aria-hidden="true">→</span><b>I'm investing on my own</b></div><div class="sv-ba"><s>Units allotted basis time of receipt of credit…</s><span aria-hidden="true">→</span><b>Units show in 1–2 working days</b></div><div class="sv-ba"><s>Redeem successful</s><span aria-hidden="true">→</span><b>Withdrawal request placed</b></div></div><p class="sv-ev-line">Users learn at the moment of doubt, inside the product. There's no glossary and no homework.</p></div>
+ </article>
+
+ <article class="sv-dec" id="d5">
+ <header class="sv-dec-h"><span class="sv-dec-n">D5</span><h3>What should a fund card show first?</h3><span class="sv-w t">Trust</span><span class="sv-w c">Comprehension</span></header>
+ <dl class="sv-dec-g">
+ <div><dt>Design problem</dt><dd>Too many funds and numbers freeze first-time investors.</dd></div>
+ <div><dt>Options <em class="sv-tbc">To confirm</em></dt><dd><ol class="sv-opts"><li>The full catalogue, with filters</li><li class="pick">A short curated shelf, with a simple card</li></ol></dd></div>
+ <div class="sv-wide"><dt>Trade-off</dt><dd>A full catalogue offers more choice but causes decision paralysis. A curated shelf is easier to choose from but narrower.</dd></div>
+ <div class="sv-call"><dt>My design call</dt><dd><strong>A few ABSL funds</strong>, each card showing category, <strong>risk next to return</strong>, and 1Y/3Y/5Y returns. The calculators turn % into rupees ("₹500 → ₹560 after 1 year").</dd></div>
+ <div class="sv-imp"><dt>Impact</dt><dd>A choice users can actually make, and nobody sees "24%" without seeing "Very High risk".</dd></div>
+ </dl>
+ <div class="sv-ev"><span class="sv-ev-k">Evidence · Risk next to return</span><figure class="sv-hero5"><img src="../assets/saathi/d5-hero.jpg" alt="One Saathi fund card with three numbered callouts: category, risk and return" loading="lazy"><figcaption><ol><li><b>1</b><span><strong>Category</strong>what it is</span></li><li><b>2</b><span><strong>Risk</strong>how safe it is</span></li><li><b>3</b><span><strong>Return</strong>what it earned</span></li></ol><p>Read in 3 seconds. The reading order is the decision.</p><div class="sv-ba sv-ba-sm"><s>AUM: 7459.71 in CR</s><span aria-hidden="true">→</span><b>Fund size: ₹7,459 Cr</b></div></figcaption></figure><div class="phone-strip"><div class="sv-ph"><div class="iphone android"><div class="iphone-body"><div class="iphone-screen"><img src="../assets/saathi/d5-1.jpg" alt="Saathi, A short, curated shelf screen" loading="lazy"></div></div><div class="iphone-cap">A short, curated shelf</div></div></div><div class="sv-ph"><div class="iphone android"><div class="iphone-body"><div class="iphone-screen"><img src="../assets/saathi/d5-3.jpg" alt="Saathi, Everything before investing screen" loading="lazy"></div></div><div class="iphone-cap">Everything before investing</div></div></div><div class="sv-ph"><div class="iphone android"><div class="iphone-body"><div class="iphone-screen"><img src="../assets/saathi/d5-4.jpg" alt="Saathi, % turned into rupees screen" loading="lazy"></div></div><div class="iphone-cap">% turned into rupees</div></div></div><div class="sv-ph"><div class="iphone android"><div class="iphone-body"><div class="iphone-screen"><img src="../assets/saathi/d5-5.jpg" alt="Saathi, ₹500 → ₹560 screen" loading="lazy"></div></div><div class="iphone-cap">₹500 → ₹560</div></div></div></div><p class="phone-strip-hint" aria-hidden="true">Swipe sideways for more · scroll a screen for its full height · red outlines mark what to notice</p><p class="sv-ev-line">A choice first-time investors can actually make: nobody sees "24%" without seeing "Very High risk" beside it.</p></div>
+ </article>
+
+ <article class="sv-dec" id="d6">
+ <header class="sv-dec-h"><span class="sv-dec-n">D6</span><h3>How do you keep trust when the flow leaves our control?</h3><span class="sv-w t">Trust</span></header>
+ <dl class="sv-dec-g">
+ <div><dt>Design problem</dt><dd>KYC runs on CAMS and the folio is created by the AMC. We couldn't redesign those screens.</dd></div>
+ <div><dt>Options <em class="sv-tbc">To confirm</em></dt><dd><ol class="sv-opts"><li>Build custom KYC screens</li><li class="pick">Use CAMS, and design the handover points around it</li></ol></dd></div>
+ <div class="sv-wide"><dt>Trade-off</dt><dd>Custom means full control but a slower launch. CAMS is faster, but we can't change its screens.</dd></div>
+ <div class="sv-call"><dt>My design call</dt><dd><strong>Design the seams:</strong> a "Things to keep handy" checklist before the handover, consistent visuals, a preview-and-e-sign step, and honest delay states ("Give us some time").</dd></div>
+ <div class="sv-imp"><dt>Impact</dt><dd>The journey feels like one product, even across three systems.</dd></div>
+ </dl>
+ <div class="sv-ev"><span class="sv-ev-k">Evidence · Designing the seams around CAMS</span><div class="phone-strip"><div class="iphone android"><div class="iphone-body"><div class="iphone-screen"><img src="../assets/saathi/kyc-things-handy.jpg" alt="Saathi, Before CAMS: things to keep handy screen" loading="lazy"></div></div><div class="iphone-cap">Before CAMS: things to keep handy</div></div><div class="iphone android"><div class="iphone-body"><div class="iphone-screen"><img src="../assets/saathi/cams-7-preview.jpg" alt="Saathi, CAMS: preview and e-sign screen" loading="lazy"></div></div><div class="iphone-cap">CAMS: preview and e-sign</div></div><div class="iphone android"><div class="iphone-body"><div class="iphone-screen"><img src="../assets/saathi/folio-success.jpg" alt="Saathi, After CAMS: folio number screen" loading="lazy"></div></div><div class="iphone-cap">After CAMS: folio number</div></div></div><p class="phone-strip-hint" aria-hidden="true">Swipe sideways for more · scroll a screen for its full height</p></div>
+ </article>
+
+ <article class="sv-dec" id="d7">
+ <header class="sv-dec-h"><span class="sv-dec-n">D7</span><h3>How visible should withdrawal be?</h3><span class="sv-w t">Trust</span></header>
+ <dl class="sv-dec-g">
+ <div class="sv-wide"><dt>Design problem</dt><dd><q lang="hi-Latn">Mera paisa doobega toh nahi?</q> The fear is about getting money <em>out</em>, not putting it in.</dd></div>
+ <div class="sv-call"><dt>My design call</dt><dd><strong>Design withdrawal as fully as investment:</strong> "Withdraw anytime" on fund details, exit load shown upfront, instant vs 2–3 day transfer, the masked bank account, and an honest <strong>"Withdrawal request placed"</strong> status.</dd></div>
+ <div class="sv-imp"><dt>Impact</dt><dd>Seeing the way out gives users the confidence to start.</dd></div>
+ </dl>
+ <div class="sv-ev"><span class="sv-ev-k">Evidence · Show the way out</span><div class="phone-strip"><div class="iphone android"><div class="iphone-body"><div class="iphone-screen"><img src="../assets/saathi/d7-1-invested.jpg" alt="Saathi, Your money, always visible screen" loading="lazy"></div></div><div class="iphone-cap">Your money, always visible</div></div><div class="iphone android"><div class="iphone-body"><div class="iphone-screen"><img src="../assets/saathi/d7-2-fund-details.jpg" alt="Saathi, Exit shown before entry screen" loading="lazy"></div></div><div class="iphone-cap">Exit shown before entry</div></div><div class="iphone android"><div class="iphone-body"><div class="iphone-screen"><img src="../assets/saathi/d7-3-redeem.jpg" alt="Saathi, Withdraw by amount or units screen" loading="lazy"></div></div><div class="iphone-cap">Withdraw by amount or units</div></div><div class="iphone android"><div class="iphone-body"><div class="iphone-screen"><img src="../assets/saathi/d7-4-exit-load.jpg" alt="Saathi, No surprise charges screen" loading="lazy"></div></div><div class="iphone-cap">No surprise charges</div></div><div class="iphone android"><div class="iphone-body"><div class="iphone-screen"><img src="../assets/saathi/d7-5-withdrawal.jpg" alt="Saathi, Honest status, not fake success screen" loading="lazy"></div></div><div class="iphone-cap">Honest status, not fake success</div></div></div><p class="phone-strip-hint" aria-hidden="true">Swipe sideways for more · scroll a screen for its full height · red outlines mark what to notice</p></div>
+ </article>
+
+ <article class="sv-dec" id="d8">
+ <header class="sv-dec-h"><span class="sv-dec-n">D8</span><h3>How do you make sure every word and number can be trusted?</h3><span class="sv-w a">All walls</span></header>
+ <dl class="sv-dec-g">
+ <div class="sv-wide"><dt>Design problem</dt><dd>In finance, one wrong number destroys trust.</dd></div>
+ <div class="sv-call"><dt>My design call</dt><dd>A <strong>screen-by-screen audit of all 40+ screens</strong>, with issues ranked <span class="sv-p p0">P0</span> factual, maths or compliance · <span class="sv-p p1">P1</span> clarity · <span class="sv-p p2">P2</span> polish. <strong>P0s block release</strong>, and every figure is checked with Product, Finance and Compliance.</dd></div>
+ <div class="sv-imp"><dt>Impact</dt><dd>20+ plain-language and accuracy fixes shipped (<a href="#appendix-d">Appendix D</a>), and copy became a product standard.</dd></div>
+ </dl><div class="sv-ev"><span class="sv-ev-k">Evidence · Every word and number checked</span><div class="sv-audit"><div><b>40+</b><span>screens audited</span></div><div><b class="p0">P0</b><span>factual, maths or compliance · blocks release</span></div><div><b class="p1">P1</b><span>clarity</span></div><div><b class="p2">P2</b><span>polish</span></div><div><b>20+</b><span>fixes shipped</span></div></div><div class="phone-strip"><div class="sv-ph"><div class="sv-pair-h"><span class="sv-pt p0">P0</span><span class="sv-v1">v1</span><s>"Retry now"</s><span class="sv-fin">Final</span></div><div class="iphone android"><div class="iphone-body"><div class="iphone-screen"><img src="../assets/saathi/d8-1.jpg" alt="Saathi, Dead end → next step screen" loading="lazy"></div></div><div class="iphone-cap">Dead end → next step</div></div></div><div class="sv-ph"><div class="sv-pair-h"><span class="sv-pt p0">P0</span><span class="sv-v1">v1</span><s>"Returns ₹512"</s><span class="sv-fin">Final</span></div><div class="iphone android"><div class="iphone-body"><div class="iphone-screen"><img src="../assets/saathi/d8-2.jpg" alt="Saathi, Maths fixed screen" loading="lazy"></div></div><div class="iphone-cap">Maths fixed</div></div></div><div class="sv-ph"><div class="sv-pair-h"><span class="sv-pt p0">P0</span><span class="sv-v1">v1</span><s>"No commission or fees"</s><span class="sv-fin">Final</span></div><div class="iphone android"><div class="iphone-body"><div class="iphone-screen"><img src="../assets/saathi/d8-3.jpg" alt="Saathi, Claims match the product screen" loading="lazy"></div></div><div class="iphone-cap">Claims match the product</div></div></div><div class="sv-ph"><div class="sv-pair-h"><span class="sv-pt p0">P0 / P1</span><span class="sv-v1">v1</span><s>"Political Expose Person", "Annual Salary", 2× Bank Name</s><span class="sv-fin">Final</span></div><div class="iphone android"><div class="iphone-body"><div class="iphone-screen"><img src="../assets/saathi/d8-4.jpg" alt="Saathi, Correct and inclusive screen" loading="lazy"></div></div><div class="iphone-cap">Correct and inclusive</div></div></div><div class="sv-ph"><div class="sv-pair-h"><span class="sv-pt p0">P0</span><span class="sv-v1">v1</span><s>SIP listed as a fund type</s><span class="sv-fin">Final</span></div><div class="iphone android"><div class="iphone-body"><div class="iphone-screen"><img src="../assets/saathi/d8-5.jpg" alt="Saathi, Right mental model screen" loading="lazy"></div></div><div class="iphone-cap">Right mental model</div></div></div><div class="sv-ph"><div class="sv-pair-h"><span class="sv-pt p1">P1</span><span class="sv-v1">v1</span><s>"Execution only transaction"</s><span class="sv-fin">Final</span></div><div class="iphone android"><div class="iphone-body"><div class="iphone-screen"><img src="../assets/saathi/d8-6.jpg" alt="Saathi, Jargon removed screen" loading="lazy"></div></div><div class="iphone-cap">Jargon removed</div></div></div><div class="sv-ph"><div class="sv-pair-h"><span class="sv-pt p1">P1</span><span class="sv-v1">v1</span><s>"Units allotted basis…"</s><span class="sv-fin">Final</span></div><div class="iphone android"><div class="iphone-body"><div class="iphone-screen"><img src="../assets/saathi/d8-7.jpg" alt="Saathi, Readable timing screen" loading="lazy"></div></div><div class="iphone-cap">Readable timing</div></div></div><div class="sv-ph"><div class="sv-pair-h"><span class="sv-pt p1">P1</span><span class="sv-v1">v1</span><s>"Redeem Successful"</s><span class="sv-fin">Final</span></div><div class="iphone android"><div class="iphone-body"><div class="iphone-screen"><img src="../assets/saathi/d8-8.jpg" alt="Saathi, Honest status screen" loading="lazy"></div></div><div class="iphone-cap">Honest status</div></div></div></div><p class="phone-strip-hint" aria-hidden="true">P0 fixes first · swipe for the P1s · red outlines mark what changed</p><p class="sv-ev-line">In finance, one wrong number destroys trust. P0s blocked release, and every figure was checked with Product, Finance and Compliance.</p></div>
+ </article>
+ </section>
+
+ <section class="cs-block">
+ <h2><span class="n">05</span>Leading the work</h2>
+ <div class="n-cards two">
+ <div class="n-card has-ico"><span class="n-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></span><h4>Alignment</h4><p>I ran reviews with PM, Engineering and Compliance, using the four principles as shared tie-breakers.</p></div>
+ <div class="n-card has-ico"><span class="n-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 12l3 3 5-6"/><path d="M3 12a9 9 0 1 0 18 0 9 9 0 0 0-18 0"/></svg></span><h4>Partners</h4><p>I worked with <strong>ABSL</strong> on fund data and compliance copy, and with <strong>CAMS</strong> on KYC constraints and handover points.</p></div>
+ <div class="n-card has-ico"><span class="n-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.3c2 .8 3.5 2.8 3.5 5.7"/></svg></span><h4>The team</h4><p>I owned design strategy and execution for the launch, and set the principles and the content gate the team designed against.</p></div>
+ <div class="n-card has-ico"><span class="n-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 8l7-5 7 5"/><path d="M3 14h6l-3 5zM15 14h6l-3 5z"/></svg></span><h4>Speed vs quality</h4><p>I chose partner KYC for speed, and protected quality through the content gate and failure-state coverage.</p></div>
+ </div>
+ </section>
+
+ <section class="cs-block">
+ <h2><span class="n">06</span>Outcome</h2>
+ <div class="sv-result"><b>75%</b><p>of the first 1,000 users completed KYC and opened their investment account (folio).</p></div>
+ <p>That's about <strong>750 first-time investors</strong> who got through the hardest part of the journey: PAN verification, Aadhaar eKYC on CAMS, bank validation, nominee details and e-sign. For a regulated, multi-step process with users who had never invested before, <strong>folio completion is the clearest measure</strong> of whether the design worked.</p>
+ <h3 class="cs-sub">What made the difference</h3>
+ <div class="n-cards two sv-diff">
+ <div class="n-card"><a class="sv-dref" href="#d2">D2</a><h4>Effort removed</h4><p>Pre-fill and the locked "Approved information" card meant users and agents mostly confirmed details instead of typing them.</p></div>
+ <div class="n-card"><a class="sv-dref" href="#d3">D3</a><h4>No dead ends</h4><p>The PAN–Aadhaar blocker was caught in the first minute and turned into a guided fix.</p></div>
+ <div class="n-card"><a class="sv-dref" href="#d6">D6</a><h4>Continuity through third-party KYC</h4><p>The checklist before the CAMS handover and honest delay states kept users from dropping off at the handovers.</p></div>
+ <div class="n-card"><a class="sv-dref" href="#d4">D4</a><h4>Understanding</h4><p>Plain language and familiar comparisons removed the <em lang="hi-Latn">"humko samajh nahi aata"</em> barrier.</p></div>
+ </div>
+ <h3 class="cs-sub">What it left behind for the team</h3>
+ <ul class="sv-left">
+ <li><b>4</b>design principles used to settle product debates</li>
+ <li><b>↻</b>Reusable patterns for consent, error and delay states</li>
+ <li><b>Aa</b>A plain-language glossary for financial terms</li>
+ <li><b>P0</b>A content QA gate, where P0 issues block release, applicable to any regulated product</li>
+ </ul>
+ </section>
+
+ <section class="cs-block">
+ <h2><span class="n">07</span>What I'd do next</h2>
+ <div class="n-cards two sv-next">
+ <div class="n-card"><span class="n-num">01</span><h4>Measure</h4><p>Instrument drop-off per KYC step, and the agent vs self-serve split, to find the next biggest leak.</p></div>
+ <div class="n-card"><span class="n-num">02</span><h4>Make the agent path visible</h4><p>Add a "Start with a PayNearby agent" entry point, not just pre-fill logic.</p></div>
+ <div class="n-card"><span class="n-num">03</span><h4>Simplify the folio form</h4><p>Split it into Personal → Bank → Nominee steps with progress, and add a nominee opt-out.</p></div>
+ <div class="n-card"><span class="n-num">04</span><h4>Systematise</h4><p>A regulated-content style guide, and shared consent, error and delay components across financial products.</p></div>
+ </div>
+ </section>
+
+ <section class="cs-block">
+ <h2><span class="n">08</span>Learnings</h2>
+ <div class="n-cards two">
+ <div class="n-card has-ico"><span class="n-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg></span><h4>Reframing beats polishing</h4><p>Calling it a <em>trust</em> problem changed every downstream decision.</p></div>
+ <div class="n-card has-ico"><span class="n-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></span><h4>Principles make decisions faster</h4><p>Four agreed rules settled debates that opinions couldn't.</p></div>
+ <div class="n-card has-ico"><span class="n-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></span><h4>When you can't own the flow, design the seams</h4><p>Third-party KYC needed handover design, not ownership.</p></div>
+ <div class="n-card has-ico"><span class="n-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg></span><h4>In finance, words and numbers are product</h4><p>Accuracy is a release criterion, not a nice-to-have.</p></div>
+ </div>
+ </section>
+
+ <section class="cs-block sv-appx">
+ <h2><span class="n">A–D</span>Appendix</h2>
+ <p>The evidence behind the decisions: the journey, the pre-fill map, the plain-language changes and the content audit.</p>
+
+ <details class="sv-ad" id="appendix-a" open>
+ <summary><span class="sv-ad-k">Appendix A</span><b>The journey, screen by screen</b></summary>
+ <p>I mapped the flow in five stages, and designed for each stage's emotional job, not just its functional one.</p>
+ <ol class="sv-journey">
+ <li><b>Discover</b><q>Is this for me?</q></li>
+ <li><b>Verify</b><q>Is my data safe?</q></li>
+ <li><b>Open account</b><q>Is this worth it?</q></li>
+ <li><b>Invest</b><q>How much do I need?</q></li>
+ <li><b>Track &amp; withdraw</b><q>Can I get my money back?</q></li>
+ </ol>
+ <div class="sv-stages">
+ <div class="sv-stage"><h4><span>1</span>Discover</h4><ul>
+ <li><strong>Entry points:</strong> a Saathi home banner, and a "Choti SIP, starting at ₹250" card next to everyday actions like Scan &amp; Pay.</li>
+ <li><strong>Landing page order:</strong> 3-step explainer (KYC → folio → start) → video tutorials with an English/Hindi toggle → curated funds → benefits → calculator → FAQs. It answers "how hard is this?" before "what will I earn?"</li>
+ <li><strong>Honest benefits copy:</strong> "No extra platform fee. Exit load and expense ratio are shown upfront on every fund."</li>
+ <li><strong>Lumpsum calculator:</strong> turns 12% p.a. into a number people can picture ("₹500 → value after 1 year: ₹560") over 1, 3 and 5 years.</li></ul></div>
+ <div class="sv-stage"><h4><span>2</span>Verify: PAN → KYC</h4><ul>
+ <li><strong>A short first step:</strong> PAN, name and DOB only, with clear consent: "I allow PayNearby to verify my PAN &amp; mobile with KRA/CAMS for KYC. PAN can't be edited after submission."</li>
+ <li><strong>Recovery for the most common blocker:</strong> instead of a dead-end "Retry", "Link your PAN with Aadhaar to continue", a government rule that takes about 5 minutes, with <strong>How to link</strong>.</li>
+ <li><strong>KYC-type chooser</strong> (Aadhaar eKYC / Video KYC), then a <strong>"Things to keep handy" checklist</strong> (PAN, Aadhaar-linked mobile, cancelled cheque, device permissions, signature), so users don't start something they can't finish.</li>
+ <li><strong>CAMS eKYC handover:</strong> contact → identity → address → additional details → bank (cheque) → signature → preview and e-sign, with consistent visuals so it didn't feel like leaving the app.</li></ul></div>
+ <div class="sv-stage"><h4><span>3</span>Open account: folio</h4><ul>
+ <li><strong>"Approved information" card:</strong> PAN-verified details locked at the top. With consent, details shared at the store are pre-filled.</li>
+ <li><strong>Fields written for Bharat:</strong> occupation includes Self-employed; "Annual income" replaces "annual salary"; gender has Male / Female / Other; PEP is spelled out as Politically Exposed Person.</li>
+ <li><strong>Purpose-led bank copy:</strong> "We'll use this to verify your bank account and send redemption money to it." IFSC lookup fills bank and branch; penny-drop validation shows loading and success states.</li>
+ <li><strong>Designed for the slow path:</strong> a delayed folio says "Give us some time" rather than failing silently. Success shows the folio number and a clear Start investing CTA.</li></ul></div>
+ <div class="sv-stage"><h4><span>4</span>Invest</h4><ul>
+ <li><strong>Explore tab:</strong> fund cards with NAV, category, risk and 1Y/3Y/5Y returns, "Fund size" instead of "AUM", and a badge for "You already have an investment in this scheme."</li>
+ <li><strong>"MF Basics" sheet:</strong> SIP is "like a recurring deposit (RD), start with ₹500"; lumpsum is "after a harvest, a bonus or a festival"; each fund type has a plain risk label.</li>
+ <li><strong>Fund details:</strong> returns, fund size, category, NAV, risk, lock-in ("Withdraw anytime"), exit load and tax, with an inline SIP/lumpsum calculator.</li>
+ <li><strong>Invest screen:</strong> quick-amount chips (+₹500 / +₹1,000 / +₹2,000), frequency, duration and start date; a mandate choice (one-time auto-pay or UPI) explained in a bottom sheet, with existing mandates reused; and the declaration "I'm investing on my own, without advice from PayNearby."</li>
+ <li><strong>OTP, then a receipt-style success:</strong> "Your units will show in your portfolio within 1–2 working days."</li></ul></div>
+ <div class="sv-stage"><h4><span>5</span>Track &amp; withdraw</h4><ul>
+ <li><strong>Portfolio card:</strong> current value, amount invested, gain, and annual and absolute returns, with Explore, Invested and My Transactions tabs.</li>
+ <li><strong>Redemption:</strong> by amount or units with an exit-load calculator; instant (same day) or regular (2–3 days) transfer; the destination bank account confirmed and masked.</li>
+ <li><strong>An honest final state:</strong> "Withdrawal request placed" instead of "Redeem successful", because the money hasn't landed yet.</li></ul></div>
+ </div>
+ <div class="sv-ev"><span class="sv-ev-k">Evidence · Entry, invest and track</span><div class="phone-strip"><div class="iphone android"><div class="iphone-body"><div class="iphone-screen"><img src="../assets/saathi/saathi-dashboard.jpg" alt="Saathi, Entry: Choti SIP from ₹250 screen" loading="lazy"></div></div><div class="iphone-cap">Entry: Choti SIP from ₹250</div></div><div class="iphone android"><div class="iphone-body"><div class="iphone-screen"><img src="../assets/saathi/invest.jpg" alt="Saathi, Invest: chips, mandate, declaration screen" loading="lazy"></div></div><div class="iphone-cap">Invest: chips, mandate, declaration</div></div><div class="iphone android"><div class="iphone-body"><div class="iphone-screen"><img src="../assets/saathi/sip-success.jpg" alt="Saathi, Receipt-style success screen" loading="lazy"></div></div><div class="iphone-cap">Receipt-style success</div></div><div class="iphone android"><div class="iphone-body"><div class="iphone-screen"><img src="../assets/saathi/portfolio-card-expanded.jpg" alt="Saathi, Portfolio card screen" loading="lazy"></div></div><div class="iphone-cap">Portfolio card</div></div></div><p class="phone-strip-hint" aria-hidden="true">Swipe sideways for more · scroll a screen for its full height</p></div>
+ </details>
+
+ <details class="sv-ad" id="appendix-b">
+ <summary><span class="sv-ad-k">Appendix B</span><b>Pre-fill: what the user never has to retype</b></summary>
+ <p>KYC needs 30+ data points, so the biggest win was making sure users <strong>type each piece of information only once</strong>. With consent, details already shared with PayNearby or the retailer flow into the form. Without consent, the fields stay blank.</p>
+ <div class="cs-table-wrap"><table class="cs-table"><thead><tr><th>Source</th><th>What gets pre-filled</th><th>Where</th></tr></thead><tbody>
+ <tr><th>PAN verification</th><td>PAN number, name as per PAN, date of birth, mobile number</td><td>Locked "Approved information" card at the top of the folio form</td></tr>
+ <tr><th>Saathi / retailer profile <small>with consent</small></th><td>Email ID, gender, occupation, annual income, PEP status</td><td>Folio: personal details</td></tr>
+ <tr><th>Saathi / retailer profile <small>with consent</small></th><td>IFSC, account type, account holder name, account number</td><td>Folio: bank details</td></tr>
+ <tr><th>Saathi / retailer profile <small>with consent</small></th><td>Nominee name, relation, date of birth</td><td>Folio: nominee details</td></tr>
+ <tr><th>IFSC lookup</th><td>Bank name, state, city, branch</td><td>Folio: bank details</td></tr>
+ <tr><th>Aadhaar OTP (CAMS eKYC)</th><td>Name, Aadhaar-linked mobile, address, pin code, city, state</td><td>CAMS: proof of address</td></tr>
+ <tr><th>Cheque upload (CAMS)</th><td>IFSC, account holder name, bank, account number, branch, city</td><td>CAMS: bank details</td></tr>
+ <tr><th>All earlier steps</th><td>Every field, shown for review before e-sign</td><td>CAMS: preview and confirm</td></tr>
+ <tr><th>Existing mandates</th><td>Bank auto-pay mandates the user already set up</td><td>Invest: list of existing mandates, no new registration</td></tr>
+ <tr><th>Registered bank account</th><td>Debit (invest) and credit (withdraw) account, masked as ••3255</td><td>Invest and redeem footers</td></tr>
+ </tbody></table></div>
+ <div class="n-callout"><span class="n-callout-lab">The result</span><p>A self-serve user mostly <strong>confirms</strong> rather than types. With an agent, the store visit becomes a check-and-sign session.</p></div>
+ </details>
+
+ <details class="sv-ad" id="appendix-c">
+ <summary><span class="sv-ad-k">Appendix C</span><b>Plain language: where jargon was replaced</b></summary>
+ <div class="cs-table-wrap"><table class="cs-table sv-tbl3"><thead><tr><th>Screen</th><th>Jargon / original</th><th>Plain language used</th></tr></thead><tbody>
+ <tr><th>PAN entry</th><td>Generic consent text</td><td>"I allow PayNearby to verify my PAN &amp; mobile with KRA/CAMS for KYC. PAN can't be edited after submission."</td></tr>
+ <tr><th>PAN error</th><td>"PAN not linked to Aadhaar" + Retry</td><td>"Link your PAN with Aadhaar to continue. This is a government rule for all investments, and it takes about 5 minutes." + How to link</td></tr>
+ <tr><th>Folio form</th><td>Annual salary</td><td>Annual income (+ Self-employed in occupation, + Other in gender)</td></tr>
+ <tr><th>Folio form</th><td>Political Expose Person</td><td>Politically Exposed Person (PEP)</td></tr>
+ <tr><th>Folio form</th><td>"This information for bank verification and further use"</td><td>"We'll use this to verify your bank account and send redemption money to it."</td></tr>
+ <tr><th>KYC success</th><td>"Congratulation KYC Verification done Successfully"</td><td>"KYC complete! We're now creating your investment account (folio)."</td></tr>
+ <tr><th>Folio success</th><td>Portfolio ID</td><td>Folio number</td></tr>
+ <tr><th>Explore</th><td>AUM</td><td>Fund size</td></tr>
+ <tr><th>Explore</th><td>"Know more"</td><td>MF Basics</td></tr>
+ <tr><th>MF Basics</th><td>SIP (Systematic Investment Plan)</td><td>"Put a small amount every month, like a recurring deposit (RD). Start with just ₹500."</td></tr>
+ <tr><th>MF Basics</th><td>Lumpsum</td><td>"Put a bigger amount at once, like after a harvest, a bonus or a festival."</td></tr>
+ <tr><th>MF Basics</th><td>Equity / Hybrid / Debt / ELSS</td><td>Each type in one line, with a High / Medium / Low risk label</td></tr>
+ <tr><th>Fund details</th><td>Plan Type: Hybrid</td><td>Category: Hybrid: Balanced Advantage</td></tr>
+ <tr><th>Fund details</th><td>Lock-in: Nil</td><td>Withdraw anytime</td></tr>
+ <tr><th>Calculator</th><td>"Returns (After 1 Year)"</td><td>"Value after 1 year"</td></tr>
+ <tr><th>Invest</th><td>Execution-only transaction</td><td>"I'm investing on my own, without advice from PayNearby."</td></tr>
+ <tr><th>Invest</th><td>OTM / UPI mandate</td><td>Bottom sheet: "Authorize your bank only once…" / "Pay via any UPI app every time"</td></tr>
+ <tr><th>SIP success</th><td>"Units will be allotted basis time of receipt of credit into the scheme collection account…"</td><td>"Your units will show in your portfolio within 1–2 working days."</td></tr>
+ <tr><th>Redeem</th><td>Instant / regular redemption</td><td>"Amount will be credited within same day" / "in 2–3 business days"</td></tr>
+ <tr><th>Redeem success</th><td>Redeem Successful</td><td>Withdrawal request placed</td></tr>
+ </tbody></table></div>
+ </details>
+
+ <details class="sv-ad" id="appendix-d">
+ <summary><span class="sv-ad-k">Appendix D</span><b>The content audit that changed the product</b></summary>
+ <p>After the first version, I audited all 40+ screens for <strong>clarity, accuracy and compliance</strong>. In regulated fintech, a single wrong word or number costs more trust than any visual flaw.</p>
+ <div class="cs-table-wrap"><table class="cs-table sv-tbl3"><thead><tr><th>Before (v1)</th><th>After (final)</th><th>Why</th></tr></thead><tbody>
+ <tr><th>"No commission or fees on buying/closing"</th><td>"No extra platform fee. Exit load and expense ratio shown upfront"</td><td>Claims must match the product (Regular plans, 1% exit load)</td></tr>
+ <tr><th>Lumpsum ₹500 → "Returns: ₹512"</th><td>"Value after 1 year: ₹560"</td><td>Calculator maths fixed and labelled clearly</td></tr>
+ <tr><th>PAN–Aadhaar error with "Retry now"</th><td>"Link your PAN with Aadhaar" + How to link</td><td>A retry can't fix it, so the CTA gives a way forward</td></tr>
+ <tr><th>"Political Expose Person", "Annual Salary", Male/Female only</th><td>"Politically Exposed Person", "Annual income", + Self-employed, + Other</td><td>Inclusive of non-salaried users, and correct KYC terms</td></tr>
+ <tr><th>Duplicate "Bank Name" field</th><td>Bank + Branch</td><td>Data accuracy</td></tr>
+ <tr><th>"Your Portfolio ID"</th><td>"Folio number"</td><td>One term for one thing</td></tr>
+ <tr><th>"Mutual Fund Types" listed SIP as a fund type</th><td>"MF Basics": ways to invest vs types of funds, with RD/FD comparisons</td><td>Correct mental model for first-timers</td></tr>
+ <tr><th>"Plan Type: Hybrid"</th><td>"Category: Hybrid: Balanced Advantage"</td><td>Correct labelling</td></tr>
+ <tr><th>"Execution only transaction ⓘ"</th><td>"I'm investing on my own, without advice from PayNearby"</td><td>Jargon replaced at the moment of committing money</td></tr>
+ <tr><th>"Units will be allotted basis time of receipt of credit…"</th><td>"Your units will show in your portfolio within 1–2 working days"</td><td>Readable, and sets expectations</td></tr>
+ <tr><th>"Redeem Successful"</th><td>"Withdrawal request placed"</td><td>Honest status, since the money isn't credited yet</td></tr>
+ <tr><th>"Know more" (megaphone icon)</th><td>"MF Basics"</td><td>Clear, educational label</td></tr>
+ </tbody></table></div>
+ </details>
+ <p class="fc-nda">Work shown with details simplified. Regular plans distributed through PayNearby.</p>
+ </section>
+
+ </div>
 </main>
 
+<div class="wrap cs-next">
+ <a href="finacle-cif.html">
+ <div><div class="lab">Next story →</div><div class="nm">Infosys Finacle — Rebuilding a 17-year-old banking system</div></div>
+ <span class="cs-back" style="margin:0"><span class="arr" style="transform:none">→</span></span>
+ </a>
+</div>
+
 <footer class="foot">
-  <div class="wrap foot-inner">
-    <span class="foot-meta">Animish Kolge · The Design Chronicle · © 2026</span>
-    <div class="foot-links">
-      <a href="mailto:animish.kolge@gmail.com">Email</a>
-      <a href="https://www.linkedin.com/in/animish-kolge">LinkedIn</a>
-      <a href="../index.html">Home</a>
-    </div>
-  </div>
+ <div class="wrap foot-inner">
+ <span class="foot-meta">Animish Kolge · The Design Chronicle · © 2026</span>
+ <div class="foot-links">
+ <a href="mailto:animish.kolge@gmail.com">Email</a>
+ <a href="https://www.linkedin.com/in/animish-kolge">LinkedIn</a>
+ <a href="../index.html">Home</a>
+ </div>
+ </div>
 </footer>
 
 <script src="../script.js"></script>
