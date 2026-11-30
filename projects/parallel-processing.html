@@ -81,151 +81,131 @@
 
     <section class="cs-block">
       <h2><span class="n">01</span>The quiet problem nobody owned</h2>
-      <p>Most conversations about smart glasses are about the camera, the assistant and the battery. What decides whether people keep wearing them is quieter: <strong>what the device does when two things want it at the same time.</strong></p>
-      <p>B has one open-ear speaker, one camera and a touch strip. People reach it by voice, by the glass button and taps, and through the companion app. A dozen functions compete for those few resources, and they compete all day. A notification lands mid-song. Someone says "take a photo" while the assistant is still answering. An update is ready while a video is recording. A call comes in during an import.</p>
-      <p>Each feature team was answering these moments inside its own feature. Every answer was reasonable on its own. Together, they would have produced a device that behaved differently depending on which team happened to write the rule. On a product without a screen, that inconsistency doesn't read as a design flaw — <strong>it reads as a broken device.</strong></p>
-      <p>So I reframed the problem for the team: <strong>on glasses, behaviour is the interface.</strong> If B was going to earn trust, it had to act like one product, with one set of priorities, everywhere.</p>
+      <p>What decides whether people keep wearing smart glasses is quiet: <strong>what the device does when two things want it at once.</strong></p>
+      <div class="pp-res">
+        <div><b>1</b><span>open-ear speaker</span></div>
+        <div><b>1</b><span>camera</span></div>
+        <div><b>1</b><span>touch strip</span></div>
+        <div class="vs"><b>12+</b><span>functions competing for them, all day</span></div>
+      </div>
+      <div class="pp-chips"><span>A notification lands mid-song</span><span>"Take a photo" while the assistant is still talking</span><span>An update is ready mid-recording</span><span>A call comes in during an import</span></div>
+      <p>Each feature team was writing its own collision rules. On a device without a screen, that inconsistency doesn't read as a design flaw. <strong>It reads as a broken device.</strong></p>
+      <div class="t-hmw"><span>The reframe</span><p>On glasses, <em>behaviour is the interface</em>. B had to act like one product, with one set of priorities, everywhere.</p></div>
     </section>
 
     <section class="cs-block">
       <h2><span class="n">02</span>Choosing the harder path</h2>
-      <p>The fast option was to keep fixing collisions as they surfaced as bugs. I pushed for the opposite: decide every one of them before launch.</p>
-      <p>We listed every function on the device once and crossed it with every other. The result was a single interrupt matrix: <strong>27 running states against 29 incoming triggers, roughly 780 decisions.</strong> It spanned the AI modes (conversation, Meeting Mode, Live AI, Look &amp; Tell, calling, translation, music search), capture by button, voice and app, calls, media import, notifications, music gestures, and each stage of a firmware update.</p>
-      <p>Every cell had to commit to two answers. What does the system do? And what does the person perceive? Most specs stop at the first question. The second is where this work earned its value, because <strong>a correct rule the user can't sense is indistinguishable from a bug.</strong></p>
+      <div class="pp-fork">
+        <div class="pp-fork-o"><span class="pp-k">The fast option</span><p>Fix collisions one by one, as they surface as bugs.</p></div>
+        <div class="pp-fork-o pick"><span class="pp-k">What I pushed for</span><p>Decide every collision <strong>before launch</strong>.</p></div>
+      </div>
+      <div class="pp-eq"><div><b>27</b><span>running states</span></div><i>×</i><div><b>29</b><span>incoming triggers</span></div><i>=</i><div class="r"><b>~780</b><span>decisions in one matrix</span></div></div>
+      <p>Every cell had to answer two questions:</p>
+      <div class="pp-two"><div><span class="pp-k">1 · System</span><p>What does the device do?</p></div><div class="hl"><span class="pp-k">2 · Person</span><p>What do they hear or see?</p><small>Most specs stop at question 1. A correct rule the user can't sense looks like a bug.</small></div></div>
       <figure class="cs-figure"><img src="../assets/parallel/interrupt-matrix.jpg" alt="The full interrupt matrix: what the system does and what the person perceives, for every incoming trigger against each active state — AI features, AI conversations, media capture, media import, calling and firmware update" loading="lazy" width="4200" height="5387" style="height:auto"><figcaption>Roughly 780 decisions, one source of truth. Tap to enlarge.</figcaption></figure>
       <a class="fc-link" href="../assets/parallel/docs/B_by_Lenskart_Interrupt_Matrix.pdf" target="_blank" rel="noopener"><span class="fc-link-k">Full matrix · 6 tables · 122 rows</span><span class="fc-link-t">Read the interrupt matrix as tables <b>→</b></span><span class="fc-link-s">🔒 Password protected · opens in a new tab</span></a>
-      <p>A simplified slice — each cell shows what happens when the column's request arrives while the row's activity is running:</p>
-      <div class="cs-table-wrap">
-        <table class="cs-table">
-          <thead><tr><th>Already running</th><th>AI request</th><th>Photo</th><th>Video</th><th>Call</th><th>Media import</th><th>Firmware install</th></tr></thead>
-          <tbody>
-            <tr><th>AI conversation</th><td>Ignored, beep only</td><td>Photo wins, AI ends</td><td>Video wins, AI ends</td><td>Call wins, AI ends</td><td>Blocked</td><td>Blocked, download continues</td></tr>
-            <tr><th>Video recording</th><td>Blocked</td><td>Blocked</td><td>Blocked</td><td>Call wins, recording saved</td><td>Blocked</td><td>Not applicable</td></tr>
-            <tr><th>Active call</th><td>Blocked</td><td>Blocked</td><td>Blocked</td><td>Standard earbud behaviour</td><td>Blocked</td><td>Download continues</td></tr>
-            <tr><th>Media import</th><td>Blocked, spoken reply</td><td>Blocked, tone</td><td>Blocked, tone</td><td>Both run</td><td>Not applicable</td><td>Blocked</td></tr>
-            <tr><th>Music playing</th><td>AI wins, music stops</td><td>Both run</td><td>Video wins, music stops</td><td>Call wins</td><td>Both run</td><td>Both run</td></tr>
-            <tr><th>Firmware installing</th><td>Blocked until reboot</td><td>Blocked until reboot</td><td>Blocked until reboot</td><td>Outgoing allowed</td><td>Blocked</td><td>Not applicable</td></tr>
-          </tbody>
-        </table>
-      </div>
+      <h3 class="cs-sub">A simplified slice</h3>
+      <p class="pp-note">What happens when a request (column) arrives while an activity (row) is running.</p>
+      <div class="pp-legend"><span class="w">Wins</span><span class="b">Blocked</span><span class="p">Both run</span><span class="n">Other</span></div>
+      <div class="cs-table-wrap"><table class="pp-grid">
+        <thead><tr><th>Running ↓ · Request →</th><th>AI</th><th>Photo</th><th>Video</th><th>Call</th><th>Import</th><th>Install</th></tr></thead>
+        <tbody>
+          <tr><th>AI conversation</th><td class="n">Beep only</td><td class="w">Photo wins</td><td class="w">Video wins</td><td class="w">Call wins</td><td class="b">Blocked</td><td class="b">Blocked</td></tr>
+          <tr><th>Video recording</th><td class="b">Blocked</td><td class="b">Blocked</td><td class="b">Blocked</td><td class="w">Call wins, saved</td><td class="b">Blocked</td><td class="n">—</td></tr>
+          <tr><th>Active call</th><td class="b">Blocked</td><td class="b">Blocked</td><td class="b">Blocked</td><td class="n">Earbud rules</td><td class="b">Blocked</td><td class="p">Download runs</td></tr>
+          <tr><th>Media import</th><td class="b">Blocked</td><td class="b">Blocked</td><td class="b">Blocked</td><td class="p">Both run</td><td class="n">—</td><td class="b">Blocked</td></tr>
+          <tr><th>Music playing</th><td class="w">AI wins</td><td class="p">Both run</td><td class="w">Video wins</td><td class="w">Call wins</td><td class="p">Both run</td><td class="p">Both run</td></tr>
+          <tr><th>Firmware installing</th><td class="b">Blocked</td><td class="b">Blocked</td><td class="b">Blocked</td><td class="n">Outgoing OK</td><td class="b">Blocked</td><td class="n">—</td></tr>
+        </tbody>
+      </table></div>
     </section>
 
     <section class="cs-block">
       <h2><span class="n">03</span>From 780 decisions to one mental model</h2>
-      <p>A matrix is a reference. Nobody designs from it in a meeting. The real leverage came from reading across all 780 cells until the logic underneath became visible. It collapsed into a single priority ladder with five tiers: <strong>a higher tier interrupts a lower one, and a lower tier waits or is refused.</strong></p>
-      <ol class="cs-oList">
-        <li><strong>Calls.</strong> An incoming call ends an AI session or a recording and moves to the glasses.</li>
-        <li><strong>Work in progress.</strong> Recording, media import, firmware install. Whatever started first finishes. New requests are refused, never the running one.</li>
-        <li><strong>Deliberate capture</strong> by button, voice or app. It ends a general AI chat, unless the camera is already in use.</li>
-        <li><strong>AI sessions.</strong> They take over from music and announcements, one session at a time.</li>
-        <li><strong>Music and announcements.</strong> They always give way. Background downloads simply run alongside.</li>
+      <p>Nobody designs from a matrix in a meeting. Reading across all 780 cells, the logic collapsed into <strong>one five-tier ladder</strong>: a higher tier interrupts a lower one.</p>
+      <ol class="pp-ladder">
+        <li><b>1</b><div><h4>Calls</h4><p>End an AI session or recording, and move to the glasses.</p></div></li>
+        <li><b>2</b><div><h4>Work in progress</h4><p>Recording, import, install. Whatever started first finishes.</p></div></li>
+        <li><b>3</b><div><h4>Deliberate capture</h4><p>Button, voice or app. Ends a general AI chat.</p></div></li>
+        <li><b>4</b><div><h4>AI sessions</h4><p>Take over from music, one session at a time.</p></div></li>
+        <li><b>5</b><div><h4>Music &amp; announcements</h4><p>Always give way. Downloads run alongside.</p></div></li>
       </ol>
-      <p>One exception is intentional. During a firmware reboot, incoming calls fall back to the phone, because for those few seconds the glasses can't take them.</p>
+      <p class="pp-note"><span class="pp-up">↑ interrupts</span> One intentional exception: during a firmware reboot, calls fall back to the phone.</p>
     </section>
 
     <section class="cs-block">
       <h2><span class="n">04</span>Principles that outlive the matrix</h2>
-      <p>Rules answer today's questions. Principles answer next quarter's. I wanted these five to be what a new product manager reaches for when placing a feature none of us had imagined yet.</p>
-      <ul class="cs-list">
-        <li><strong>Never kill the user's work for the system's work.</strong> Maintenance waits. If an AI chat is running and an update is ready, the update holds with a toast and the chat carries on.</li>
-        <li><strong>A deliberate action beats an ambient one.</strong> Pressing a button to take a photo is clearer intent than an open conversation, so "take a photo" during a chat ends the chat and captures — unless Live AI or Look &amp; Tell is already using the camera.</li>
-        <li><strong>Protect anything that is writing data.</strong> Recording and import are where an interruption costs something. During an import, captures and AI requests are refused, while calls and music continue because they never touch the data.</li>
-        <li><strong>Let invisible work run in parallel.</strong> Work that doesn't compete for the same resource shouldn't wait. A firmware download runs alongside AI, capture and calls. Only the install is gated.</li>
-        <li><strong>One voice in the ear at a time.</strong> The speaker is the scarcest resource. Announcements queue by priority, the assistant can interrupt an announcement, and notifications stay silent during music instead of cutting into it.</li>
-      </ul>
+      <p>Rules answer today's questions. Principles answer next quarter's.</p>
+      <div class="pp-prins">
+        <div><span>01</span><h4>Never kill the user's work for the system's work</h4><p>An update waits with a toast; the chat carries on.</p></div>
+        <div><span>02</span><h4>A deliberate action beats an ambient one</h4><p>"Take a photo" during a chat ends the chat and captures.</p></div>
+        <div><span>03</span><h4>Protect anything writing data</h4><p>During an import, capture and AI are refused; calls and music continue.</p></div>
+        <div><span>04</span><h4>Let invisible work run in parallel</h4><p>Firmware downloads alongside everything. Only the install is gated.</p></div>
+        <div><span>05</span><h4>One voice in the ear at a time</h4><p>Notifications stay silent during music instead of cutting in.</p></div>
+      </div>
     </section>
 
     <section class="cs-block">
       <h2><span class="n">05</span>Designing the "no"</h2>
-      <p>Most design effort goes into the happy path. On this device, the moments that define trust are the refusals. When someone asks for something and nothing happens, they don't assume a rule. They assume the glasses are broken.</p>
-      <p>So I set one standard for every refusal in the matrix: <strong>the answer returns through the same channel the person used to ask.</strong> Someone speaking to their glasses should never have to pull out their phone to understand why nothing happened.</p>
-      <div class="cs-table-wrap">
-        <table class="cs-table">
-          <thead><tr><th>Person asked through</th><th>How the refusal is answered</th><th>Example</th></tr></thead>
-          <tbody>
-            <tr><th>Voice</th><td>A short spoken reply from the assistant</td><td>"I can't do that while the media is importing."</td></tr>
-            <tr><th>Glass button or tap</th><td>A distinct blocking tone on the glasses</td><td>Photo button pressed during a firmware install</td></tr>
-            <tr><th>Companion app</th><td>The control is hidden or disabled, with a tooltip or toast</td><td>"Import now" disabled while a video records</td></tr>
-            <tr><th>Tap that ends a session</th><td>An ending beep, so the person knows it closed</td><td>Double tap during an AI chat</td></tr>
-          </tbody>
-        </table>
+      <p>When nothing happens, people don't assume a rule. They assume the glasses are broken. So I set one standard: <strong>every refusal answers through the channel the person used to ask.</strong></p>
+      <div class="pp-chan">
+        <div><span class="pp-k">Asked by voice</span><i>→</i><b>Spoken reply</b><q>I can't do that while the media is importing.</q></div>
+        <div><span class="pp-k">Button or tap</span><i>→</i><b>Blocking tone</b><q>Photo button pressed during an install</q></div>
+        <div><span class="pp-k">Companion app</span><i>→</i><b>Disabled control + toast</b><q>“Import now” disabled while recording</q></div>
+        <div><span class="pp-k">Tap that ends a session</span><i>→</i><b>Ending beep</b><q>Double tap during an AI chat</q></div>
       </div>
     </section>
 
     <section class="cs-block">
       <h2><span class="n">06</span>The calls worth debating</h2>
-      <p>A framework is only as credible as its hardest cases. These are the ones that tested it.</p>
-      <ul class="cs-list">
-        <li><strong>A call arrives mid-recording.</strong> On paper this breaks the rule about protecting data. In practice, a missed call is a real-world cost and a shortened video is not a lost one. The call wins, and the recording is saved up to that moment — an ending tone, a "Recording stopped" card in the app, and the capture light turns off. Nothing they made is thrown away.</li>
-        <li><strong>A second AI request during an active session.</strong> Two sessions would mean two voices fighting for one speaker. The new request is ignored, and a wake tone confirms the glasses heard it.</li>
-        <li><strong>An update is ready during an import.</strong> The first draft asked the person to choose: cancel the import, or update later. We removed the question entirely. The update simply waits — the best decision for the user was the one we took off their plate.</li>
-        <li><strong>A notification arrives during music.</strong> It used to cut into the song. Now it stays silent, with audio ducking proposed as the next step.</li>
-      </ul>
-    </section>
-
-    <section class="cs-block">
-      <h2><span class="n">07</span>How the thinking matured</h2>
-      <p>The matrix went through three versions in four weeks. The most important change wasn't a rule. It was a stance. The first draft was system-first: maintenance could interrupt the person. By the second, it was user-first: <strong>whatever the person started always finishes.</strong></p>
-      <div class="cs-table-wrap">
-        <table class="cs-table">
-          <thead><tr><th>Version</th><th>What changed</th><th>Why it matters</th></tr></thead>
-          <tbody>
-            <tr><th>25 Aug</th><td>Firmware downloads confirmed to run alongside an AI chat; open items closed</td><td>Only the install is gated, so updates never stall</td></tr>
-            <tr><th>12 Aug</th><td>Updates no longer end an AI chat or cancel a capture; the update waits</td><td>The user's task is never sacrificed for maintenance</td></tr>
-            <tr><th>12 Aug</th><td>"Cancel import or update later?" replaced by simply holding the update</td><td>One less decision for the user</td></tr>
-            <tr><th>12 Aug</th><td>Starting an import no longer ends an AI chat; the button is disabled with a tooltip</td><td>A secondary action can't cut off a running session</td></tr>
-            <tr><th>12 Aug</th><td>Notifications during music stay silent, with ducking proposed</td><td>Ambient audio isn't broken by lower-priority sound</td></tr>
-            <tr><th>12 Aug</th><td>Calls split into incoming and outgoing; feedback defined for every refusal</td><td>Every "no" now has an answer</td></tr>
-            <tr><th>30 Jul</th><td>First full matrix across AI, capture, import, music and firmware</td><td>One shared source of truth for every team</td></tr>
-          </tbody>
-        </table>
+      <div class="pp-cases">
+        <div><span class="pp-k">Case</span><h4>A call arrives mid-recording</h4><p><b>Call wins.</b> The video is saved up to that moment, with a tone and a "Recording stopped" card.</p></div>
+        <div><span class="pp-k">Case</span><h4>A second AI request mid-session</h4><p><b>Ignored.</b> Two voices can't share one speaker; a wake tone confirms it was heard.</p></div>
+        <div><span class="pp-k">Case</span><h4>An update is ready during an import</h4><p><b>The update waits.</b> We removed the "cancel or update later?" question entirely.</p></div>
+        <div><span class="pp-k">Case</span><h4>A notification arrives during music</h4><p><b>Stays silent.</b> Audio ducking proposed as the next step.</p></div>
       </div>
     </section>
 
     <section class="cs-block">
+      <h2><span class="n">07</span>How the thinking matured</h2>
+      <div class="pp-shift"><div><span class="pp-k">Version 1</span><b>System-first</b><p>Maintenance could interrupt the person.</p></div><i>→</i><div class="hl"><span class="pp-k">Version 2 onwards</span><b>User-first</b><p>Whatever the person started always finishes.</p></div></div>
+      <ol class="pp-time">
+        <li><time>30 Jul</time><p>First full matrix: one source of truth for every team.</p></li>
+        <li><time>12 Aug</time><p>Updates wait instead of ending a chat or capture · import no longer ends AI · silent notifications during music · every refusal gets feedback.</p></li>
+        <li><time>25 Aug</time><p>Firmware downloads confirmed to run alongside AI; only the install is gated.</p></li>
+      </ol>
+    </section>
+
+    <section class="cs-block">
       <h2><span class="n">08</span>Owning the outcome, not the document</h2>
-      <p>Interaction specs often quietly die at handoff. The document is approved, the build drifts, and nobody notices until users do. I didn't want this one to end that way. Before launch, I turned the matrix into a design test plan, and my team and I tested the real build against it ourselves.</p>
-      <ul class="cs-list">
-        <li><strong>Two rounds on Android and iOS,</strong> on 7 Sep and 10 Sep 2026, followed by a pass on the iOS pre-prod build.</li>
-        <li><strong>Six running states</strong> (AI features, AI conversation, capture, calling, media import, firmware update), each crossed with every trigger: about <span class="fill">[X]</span> scenarios per platform.</li>
-        <li><strong>Two checks per scenario:</strong> did the system behave as designed, and did the feedback come back through the right channel?</li>
-      </ul>
-      <p>It caught problems that would otherwise have reached people's ears: taking a photo in Meeting Mode ended the meeting; the blocking tone for gestures was missing during capture on iOS; a firmware download moved on to install by itself; "Resume" in the notification drawer bypassed the install block; "Import now" stayed active on the gallery page; the caller's name was announced inconsistently within the same call.</p>
-      <p>By the pre-prod round, nearly every scenario passed. The one open issue — the gallery-page import button — went into launch logged and tracked. <span class="fill">[Update if since fixed.]</span></p>
+      <p>Specs often die at handoff. I turned the matrix into a <strong>design test plan</strong>, and my team tested the real build against it.</p>
+      <div class="pp-eq pp-test"><div><b>2</b><span>rounds · 7 &amp; 10 Sep 2026</span></div><div><b>2</b><span>platforms · Android &amp; iOS</span></div><div><b>6</b><span>running states × every trigger</span></div><div class="r"><b>2</b><span>checks: behaviour + feedback channel</span></div></div>
+      <h3 class="cs-sub">What it caught before launch</h3>
+      <div class="pp-chips bug"><span>Photo in Meeting Mode ended the meeting</span><span>Missing blocking tone during capture (iOS)</span><span>Download moved to install by itself</span><span>"Resume" bypassed the install block</span><span>"Import now" active on the gallery page</span><span>Caller name announced inconsistently</span></div>
+      <p class="pp-note">By the pre-prod round nearly every scenario passed; the gallery-page import button launched logged and tracked.</p>
     </section>
 
     <section class="cs-block">
       <h2><span class="n">09</span>My role</h2>
-      <p>I led this work end to end as design lead on B, with a team of three designers.</p>
-      <ul class="cs-list">
-        <li><strong>Reframed the problem</strong> from fixing collisions one by one to deciding the device's behaviour as a whole.</li>
-        <li><strong>Defined every rule</strong> with the product manager and the glass team, covering both system behaviour and what the person hears or sees.</li>
-        <li><strong>Set the user-first stance</strong> that shaped versions two and three: maintenance waits, and the person's task always finishes.</li>
-        <li><strong>Set the standard for refusals:</strong> every "no" answers on the channel the person asked through.</li>
-        <li><strong>Distilled roughly 780 decisions</strong> into a five-tier ladder and five principles any team could apply without opening the matrix.</li>
-        <li><strong>Directed the team</strong> — the UX designer mapped edge cases; the UI designers built the refusal patterns such as toasts, tooltips and disabled controls.</li>
-        <li><strong>Stayed through the build,</strong> turning the matrix into a design test plan and running it on both platforms before launch.</li>
-      </ul>
+      <p>Design lead on B, end to end, with a team of three designers.</p>
+      <div class="pp-role">
+        <span>Reframed collisions into whole-device behaviour</span><span>Defined every rule with PM and the glass team</span><span>Set the user-first stance</span><span>Set the refusal standard</span><span>Distilled 780 decisions into a ladder + 5 principles</span><span>Directed UX edge cases and UI refusal patterns</span><span>Tested the build on both platforms</span>
+      </div>
     </section>
 
     <section class="cs-block">
-      <h2><span class="n">10</span>Impact</h2>
-      <ul class="cs-list">
-        <li>One shared behaviour model adopted across AI, capture, calling, app and firmware — every team building against the same source of truth.</li>
-        <li>About <span class="fill">[X]</span> behaviour and feedback issues caught in design QA before launch.</li>
-        <li><span class="fill">[Add a post-launch signal: support tickets, "device not responding" complaints, review mentions.]</span></li>
-      </ul>
-    </section>
-
-    <section class="cs-block">
-      <h2><span class="n">11</span>What I'd tell another design leader</h2>
-      <p><strong>On a screenless device, feedback is the interface.</strong> The rules matter, but what people actually live with is the tone, the spoken reply, the disabled button. Designing the "no" deserved as much care as the "yes."</p>
-      <p><strong>Invest in principles, not cells.</strong> Nobody remembers 780 decisions. Five principles and a ladder let every team make the right call on features that didn't exist yet.</p>
-      <p><strong>Design isn't finished at handoff.</strong> Testing the build ourselves caught what no spec review would have. The matrix became more valuable as a test plan than as a document.</p>
-      <p><strong>What I'd do differently:</strong> bring QA in from version one, so the matrix and the test plan are written as one artifact from the first day.</p>
+      <h2><span class="n">10</span>Impact &amp; learnings</h2>
+      <div class="sv-result"><b>1</b><p>shared behaviour model adopted across AI, capture, calling, app and firmware.</p></div>
+      <div class="pp-prins pp-learn">
+        <div><h4>Feedback is the interface</h4><p>On a screenless device, designing the "no" deserves as much care as the "yes".</p></div>
+        <div><h4>Invest in principles, not cells</h4><p>Five principles let teams decide features that didn't exist yet.</p></div>
+        <div><h4>Design isn't finished at handoff</h4><p>The matrix was worth more as a test plan than as a document.</p></div>
+        <div><h4>Next time</h4><p>Bring QA in from version one, so spec and test plan are one artifact.</p></div>
+      </div>
     </section>
 
   </div>
+
 </main>
 
 <footer class="foot">
