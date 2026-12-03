@@ -12,7 +12,7 @@
 <meta property="og:description" content="The interrupt model for India's first AI smart glasses — restricted deep-dive.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700;1,900&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=Archivo:wght@500;600&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700;1,900&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=Archivo:wght@500;600&family=Special+Elite&family=Caveat:wght@500;700&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../styles.css">
 <link rel="stylesheet" href="../casestudy.css">
 </head>
@@ -94,11 +94,125 @@
     </section>
 
     <section class="cs-block">
-      <h2><span class="n">02</span>Choosing the harder path</h2>
-      <div class="pp-fork">
-        <div class="pp-fork-o"><span class="pp-k">The fast option</span><p>Fix collisions one by one, as they surface as bugs.</p></div>
-        <div class="pp-fork-o pick"><span class="pp-k">What I pushed for</span><p>Decide every collision <strong>before launch</strong>.</p></div>
+      <h2><span class="n">02</span>How we found the problem</h2>
+      <div class="np-mast"><span>Special investigation</span><b>The Case of the Shutting-Down Glasses</b><span>Field notes · Jul–Sep 2026 · B by Lenskart</span></div>
+      <p class="np-lede">This problem didn't come from a brainstorm. It came from users, one shutdown at a time.</p>
+
+      <ol class="st-spine">
+        <li>
+          <span class="st-ch">Chapter 1 · The symptom</span>
+          <h3>"The glasses just stopped working"</h3>
+          <p>After we built version 2, we ran user testing with real users.</p>
+          <div class="pp-eq st-eq"><div><b>3–4</b><span>rounds of user testing</span></div><div><b>20–25</b><span>real users in every round</span></div><div class="r"><b>1</b><span>complaint that kept coming back</span></div></div>
+          <blockquote class="np-pull"><p>While using the app, the glasses would suddenly stop working, or shut down.</p><cite>The feedback we heard in round after round</cite></blockquote>
+        </li>
+
+        <li>
+          <span class="st-ch">Chapter 2 · The logs</span>
+          <h3>It wasn't a crash. It was a collision.</h3>
+          <p>After the first two rounds, we went back to the device logs. The same pattern showed up every time.</p>
+          <div class="st-flow">
+            <div><span>1</span>A session is running</div><i>→</i>
+            <div><span>2</span>The user triggers another feature</div><i>→</i>
+            <div class="warn"><span>3</span>The glasses don't know which one wins</div><i>→</i>
+            <div class="bad"><span>4</span>They stop everything and restart</div>
+          </div>
+          <figure class="ra ra-log"><span class="np-stamp">Unexpected restart</span><figcaption><span>Exhibit A · Device log</span><em>Simplified illustration of the pattern</em></figcaption><pre><code><b class="t">10:42:08</b>  SESSION   live_ai.start            <i class="ok">running</i>
+<b class="t">10:45:31</b>  TRIGGER   voice: "start video"     <i class="ok">received</i>
+<b class="t">10:45:31</b>  RESOURCE  camera ← live_ai, video   <i class="warn">conflict</i>
+<b class="t">10:45:32</b>  POLICY    no rule for this pair    <i class="bad">undefined</i>
+<b class="t">10:45:32</b>  SYSTEM    stop all processes       <i class="bad">kill</i>
+<b class="t">10:45:40</b>  SYSTEM    device restart           <i class="bad">reboot</i></code></pre></figure>
+      <p class="pp-note">To the user, this looked exactly like a broken device.</p>
+        </li>
+
+        <li>
+          <span class="st-ch">Chapter 3 · Reproducing it</span>
+          <h3>We started breaking the glasses on purpose</h3>
+          <p>In the next rounds, we stopped waiting for it to happen and built the overlaps into the test script.</p>
+          <figure class="ra ra-sheet"><figcaption><span>Exhibit B · Usability test script</span><em>Overlap tasks added to every round</em></figcaption>
+            <table><thead><tr><th>#</th><th>Task given to the user</th><th>What we watched for</th></tr></thead><tbody>
+            <tr><td>A</td><td>Use <b>Live AI</b>. After 3–5 minutes, ask it to <b>start video recording</b>.</td><td>Does Live AI stop? Does the video start? Does the user know which one won?</td></tr>
+            <tr><td>B</td><td>Use <b>Live AI</b>, then tap <b>update firmware</b> in the app.</td><td>Does the session survive? Does the update wait? Is there any feedback?</td></tr>
+            <tr><td>✎</td><td colspan="2" class="ra-obs"><span class="np-hand">Observer: note what the glasses did, what the user heard or saw, and what they said.</span></td></tr>
+            </tbody></table></figure>
+          <span class="st-sub">What we saw</span>
+          <div class="pp-chips bug"><span>The glasses shut down</span><span>Behaviour changed from one try to the next</span><span>The running feature stopped and the new one took over, without warning</span></div>
+        </li>
+
+        <li>
+          <span class="st-ch">Chapter 4 · The turning point</span>
+          <h3>Fix the bugs, or fix the behaviour?</h3>
+          <p>We sat down with the product owner and the developers.</p>
+          <div class="pp-fork">
+            <div class="pp-fork-o"><span class="pp-k">Engineering's first instinct</span><p>Fix each issue one by one, as we find it.</p></div>
+            <div class="pp-fork-o pick"><span class="pp-k">What the design team proposed</span><p>Give the device <strong>one clear hierarchy</strong>, and give the user <strong>the right feedback</strong> every time.</p></div>
+          </div>
+          <p>Patching bugs one at a time would never add up to a device that behaves predictably. So before deciding anything, we went to see how others solve it.</p>
+        </li>
+
+        <li>
+          <span class="st-ch">Chapter 5 · Learning from others</span>
+          <h3>Desk research, then real-world testing</h3>
+          <p>We studied direct and indirect competitors in two ways.</p>
+          <div class="st-res">
+            <div class="desk"><span class="pp-k">Desk research</span><h4>Case studies &amp; platform guidelines</h4><p>How Alexa, Apple, Android and Meta document what happens when two things compete.</p></div>
+            <div><span class="pp-k">Field · Cars</span><h4>In-car assistants</h4><p>We sat in several cars, triggered features on top of each other, and talked to the owners about what they expected.</p></div>
+            <div><span class="pp-k">Field · Meta Ray-Ban</span><h4>One week, side by side</h4><p>We wore Meta Ray-Ban for a week, ran our test scenarios on both pairs of glasses, and compared the behaviour.</p></div>
+            <div><span class="pp-k">Field · Alexa</span><h4>Conversations that overlap</h4><p>"Play music." "Stop." "Play something else." We pushed Alexa through overlapping requests to see who wins.</p></div>
+          </div>
+          <figure class="ra ra-proto"><figcaption><span>Exhibit C · Side-by-side field protocol</span><em>Meta Ray-Ban vs B by Lenskart, same scenario on both</em></figcaption>
+            <ol><li><b>1</b>Start the same activity on both pairs</li><li><b>2</b>Trigger the same second request</li><li><b>3</b>Note who wins, and what happens after</li><li><b>4</b>Note what the wearer hears or sees</li><li><b>5</b>Compare, and add the gap to our list</li></ol></figure>
+          <div class="cs-table-wrap"><table class="rs-bench">
+            <thead><tr><th>Platform</th><th>How they handle collisions</th><th>What we took</th></tr></thead>
+            <tbody>
+              <tr><th>Amazon Alexa</th><td>Higher-priority activity pauses lower-priority audio. During a call, only call requests are allowed.</td><td>A priority ladder, with calls on top</td></tr>
+              <tr><th>Apple iOS</th><td>Interruptions are resumable or not. Long audio pauses; short prompts lower the volume.</td><td>Decide what happens after: resume or end</td></tr>
+              <tr><th>Android &amp; car systems</th><td>Only one app holds audio focus. Some requests are rejected outright.</td><td>One voice in the ear; "block" is a valid outcome</td></tr>
+              <tr><th>Meta Ray-Ban</th><td>Every capture state has an LED cue. A blocked capture tells the user why.</td><td>Every "no" needs feedback</td></tr>
+            </tbody>
+          </table></div>
+        </li>
+
+        <li>
+          <span class="st-ch">Chapter 6 · What it taught us</span>
+          <h3>People already know the rules. We just had to follow them.</h3>
+          <figure class="ra ra-aff"><figcaption><span>Exhibit D · Synthesis board</span><em>What we heard and saw, grouped</em></figcaption>
+            <div class="ra-cols">
+              <div><h5>What we heard in testing</h5><p class="y">Glasses suddenly stopped working</p><p class="y">Glasses shut down mid-use</p><p class="y">Old feature stopped, new one started, no warning</p></div>
+              <div><h5>What the logs showed</h5><p class="b">No rule for two features at once</p><p class="b">Device stops everything</p><p class="b">Restart looks like a crash</p></div>
+              <div><h5>What others do</h5><p class="g">Calls always win (Alexa)</p><p class="g">Resume after an interruption (Apple)</p><p class="g">One voice at a time (Android, cars)</p><p class="g">Explain every "no" (Meta)</p></div>
+              <div><h5>Themes</h5><p class="r">Priority</p><p class="r">What happens after</p><p class="r">Feedback on every surface</p></div>
+            </div></figure>
+          <div class="pp-expect">
+            <div><i aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></i><p>A call pauses everything, and what was playing <strong>comes back after</strong>.</p></div>
+            <div><i aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 20l1-4.5A8 8 0 1 1 21 12z"/></svg></i><p>A refusal comes <strong>with a reason</strong>. Silence feels broken.</p></div>
+            <div><i aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4" fill="currentColor"/></svg></i><p>Recording is <strong>always visible</strong>.</p></div>
+            <div><i aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></i><p>Short sounds <strong>dip</strong>; long sounds <strong>pause</strong>.</p></div>
+          </div>
+          <span class="st-sub">The gap nobody had solved</span>
+          <div class="pp-further">
+            <div class="l"><span class="pp-k">Every product we studied</span><b>1</b><p>channel to manage, usually audio</p></div>
+            <i aria-hidden="true">→</i>
+            <div class="r"><span class="pp-k">B by Lenskart</span><b>3</b><p>surfaces (voice, glasses button, app) sharing one camera and one speaker</p></div>
+          </div>
+        </li>
+      </ol>
+
+      <div class="t-hmw"><span>Key finding</span><p>When nothing happens, people don't assume a rule. <em>They assume the glasses are broken.</em></p></div>
+
+      <h3 class="cs-sub">From research to design</h3>
+      <div class="rs-map">
+        <div><span>Shutdowns from collisions</span><i>→</i><b>One interrupt matrix, decided before launch</b><a href="#choosing-the-harder-path">03</a></div>
+        <div><span>Calls on top, resume after</span><i>→</i><b>A five-tier priority ladder</b><a href="#from-780-decisions-to-one-mental-model">04</a></div>
+        <div><span>One voice · block is OK</span><i>→</i><b>Five principles</b><a href="#principles-that-outlive-the-matrix">05</a></div>
+        <div><span>The 3-surface gap</span><i>→</i><b>Every "no" answers on the same channel</b><a href="#designing-the-no">06</a></div>
       </div>
+    </section>
+
+    <section class="cs-block" id="choosing-the-harder-path">
+      <h2><span class="n">03</span>Choosing the harder path</h2>
+      <p>So instead of fixing collisions one by one, I pushed to <strong>decide every collision before launch</strong>.</p>
       <div class="pp-eq"><div><b>27</b><span>running states</span></div><i>×</i><div><b>29</b><span>incoming triggers</span></div><i>=</i><div class="r"><b>~780</b><span>decisions in one matrix</span></div></div>
       <p>Every cell had to answer two questions:</p>
       <div class="pp-two"><div><span class="pp-k">1 · System</span><p>What does the device do?</p></div><div class="hl"><span class="pp-k">2 · Person</span><p>What do they hear or see?</p><small>Most specs stop at question 1. A correct rule the user can't sense looks like a bug.</small></div></div>
@@ -120,8 +234,8 @@
       </table></div>
     </section>
 
-    <section class="cs-block">
-      <h2><span class="n">03</span>From 780 decisions to one mental model</h2>
+    <section class="cs-block" id="from-780-decisions-to-one-mental-model">
+      <h2><span class="n">04</span>From 780 decisions to one mental model</h2>
       <p>Nobody designs from a matrix in a meeting. Reading across all 780 cells, the logic collapsed into <strong>one five-tier ladder</strong>: a higher tier interrupts a lower one.</p>
       <ol class="pp-ladder">
         <li><b>1</b><div><h4>Calls</h4><p>End an AI session or recording, and move to the glasses.</p></div></li>
@@ -133,8 +247,8 @@
       <p class="pp-note"><span class="pp-up">↑ interrupts</span> One intentional exception: during a firmware reboot, calls fall back to the phone.</p>
     </section>
 
-    <section class="cs-block">
-      <h2><span class="n">04</span>Principles that outlive the matrix</h2>
+    <section class="cs-block" id="principles-that-outlive-the-matrix">
+      <h2><span class="n">05</span>Principles that outlive the matrix</h2>
       <p>Rules answer today's questions. Principles answer next quarter's.</p>
       <div class="pp-prins">
         <div><span>01</span><h4>Never kill the user's work for the system's work</h4><p>An update waits with a toast; the chat carries on.</p></div>
@@ -145,9 +259,9 @@
       </div>
     </section>
 
-    <section class="cs-block">
-      <h2><span class="n">05</span>Designing the "no"</h2>
-      <p>When nothing happens, people don't assume a rule. They assume the glasses are broken. So I set one standard: <strong>every refusal answers through the channel the person used to ask.</strong></p>
+    <section class="cs-block" id="designing-the-no">
+      <h2><span class="n">06</span>Designing the "no"</h2>
+      <p>Research showed silence reads as failure. So I set one standard: <strong>every refusal answers through the channel the person used to ask.</strong></p>
       <div class="pp-chan">
         <div><span class="pp-k">Asked by voice</span><i>→</i><b>Spoken reply</b><q>I can't do that while the media is importing.</q></div>
         <div><span class="pp-k">Button or tap</span><i>→</i><b>Blocking tone</b><q>Photo button pressed during an install</q></div>
@@ -157,7 +271,7 @@
     </section>
 
     <section class="cs-block">
-      <h2><span class="n">06</span>The calls worth debating</h2>
+      <h2><span class="n">07</span>The calls worth debating</h2>
       <div class="pp-cases">
         <div><span class="pp-k">Case</span><h4>A call arrives mid-recording</h4><p><b>Call wins.</b> The video is saved up to that moment, with a tone and a "Recording stopped" card.</p></div>
         <div><span class="pp-k">Case</span><h4>A second AI request mid-session</h4><p><b>Ignored.</b> Two voices can't share one speaker; a wake tone confirms it was heard.</p></div>
@@ -167,7 +281,7 @@
     </section>
 
     <section class="cs-block">
-      <h2><span class="n">07</span>How the thinking matured</h2>
+      <h2><span class="n">08</span>How the thinking matured</h2>
       <div class="pp-shift"><div><span class="pp-k">Version 1</span><b>System-first</b><p>Maintenance could interrupt the person.</p></div><i>→</i><div class="hl"><span class="pp-k">Version 2 onwards</span><b>User-first</b><p>Whatever the person started always finishes.</p></div></div>
       <ol class="pp-time">
         <li><time>30 Jul</time><p>First full matrix: one source of truth for every team.</p></li>
@@ -177,7 +291,7 @@
     </section>
 
     <section class="cs-block">
-      <h2><span class="n">08</span>Owning the outcome, not the document</h2>
+      <h2><span class="n">09</span>Owning the outcome, not the document</h2>
       <p>Specs often die at handoff. I turned the matrix into a <strong>design test plan</strong>, and my team tested the real build against it.</p>
       <div class="pp-eq pp-test"><div><b>2</b><span>rounds · 7 &amp; 10 Sep 2026</span></div><div><b>2</b><span>platforms · Android &amp; iOS</span></div><div><b>6</b><span>running states × every trigger</span></div><div class="r"><b>2</b><span>checks: behaviour + feedback channel</span></div></div>
       <h3 class="cs-sub">What it caught before launch</h3>
@@ -186,7 +300,7 @@
     </section>
 
     <section class="cs-block">
-      <h2><span class="n">09</span>My role</h2>
+      <h2><span class="n">10</span>My role</h2>
       <p>Design lead on B, end to end, with a team of three designers.</p>
       <div class="pp-role">
         <span>Reframed collisions into whole-device behaviour</span><span>Defined every rule with PM and the glass team</span><span>Set the user-first stance</span><span>Set the refusal standard</span><span>Distilled 780 decisions into a ladder + 5 principles</span><span>Directed UX edge cases and UI refusal patterns</span><span>Tested the build on both platforms</span>
@@ -194,7 +308,7 @@
     </section>
 
     <section class="cs-block">
-      <h2><span class="n">10</span>Impact &amp; learnings</h2>
+      <h2><span class="n">11</span>Impact &amp; learnings</h2>
       <div class="sv-result"><b>1</b><p>shared behaviour model adopted across AI, capture, calling, app and firmware.</p></div>
       <div class="pp-prins pp-learn">
         <div><h4>Feedback is the interface</h4><p>On a screenless device, designing the "no" deserves as much care as the "yes".</p></div>
